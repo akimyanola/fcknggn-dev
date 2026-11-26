@@ -89,6 +89,7 @@ h3{font:700 13px/1.3 var(--body);margin:0}
 .dayinfo{text-align:center;display:grid;gap:2px;justify-items:center;color:var(--ink);font-weight:800}
 .dayinfo .l1{font:700 15px/1.3 var(--body)}
 .dayinfo .l2{font-size:14px;font-weight:800}
+.dayinfo .l3{font-size:12px;font-weight:600;opacity:.85}
 .big{font:700 15px/1.3 var(--body)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.8);justify-self:start}
 .pill i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -335,7 +336,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
 const STR={
  ru:{hello:"Моя хорошая, привет!",howAreYou:"Как ты сегодня, моя радость?",prevWeek:"Предыдущая неделя",nextWeek:"Следующая неделя",prevMonth:"Предыдущий месяц",nextMonth:"Следующий месяц",
   today:"Сегодня",day:"День",cycleDay:"День цикла",noCycle:"Отметь первый день месячных, чтобы увидеть цикл",nextPeriod:"Следующие месячные",expected:"ожидаются",late:"Задерживаются",expectedWas:"ожидались",
-  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",
+  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
   statsTile:"Статистика",statsTileText:"месячные и настроение по циклам",myCycles:"Мои циклы",markPeriod:"Отметить месячные",history:"История",all:"Все",fPeriod:"Месячные",fMood:"Настроение",
   ongoing:"идёт",noHistory:"Здесь появятся твои циклы, как только ты отметишь месячные.",avgMood:"ср.",emoByPhase:"Эмоции по фазам",daysWithEmo:"дней с эмоциями",noData:"нет данных",
   emoEmpty:"Статистика начнёт собираться, когда ты будешь отмечать чувства и месячные. Для первых выводов нужен хотя бы один полный цикл.",
@@ -351,7 +352,7 @@ const STR={
   groups:["Чувства","Тело","День"],removeOpt:"Убрать вариант",title:"fcknggn",lang:"EN"},
  en:{hello:"Hi, my lovely!",howAreYou:"How are you today, my sweetheart?",prevWeek:"Previous week",nextWeek:"Next week",prevMonth:"Previous month",nextMonth:"Next month",
   today:"Today",day:"Day",cycleDay:"Cycle day",noCycle:"Mark the first day of your period to see your cycle",nextPeriod:"Next period",expected:"expected",late:"Late",expectedWas:"was expected",
-  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",
+  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
   statsTile:"Statistics",statsTileText:"period and mood by cycle",myCycles:"My cycles",markPeriod:"Log period",history:"History",all:"All",fPeriod:"Period",fMood:"Mood",
   ongoing:"ongoing",noHistory:"Your cycles will appear here once you log a period.",avgMood:"avg",emoByPhase:"Feelings by phase",daysWithEmo:"days with feelings",noData:"no data",
   emoEmpty:"Statistics will build up as you log feelings and periods. At least one full cycle is needed for first patterns.",
@@ -380,6 +381,8 @@ const TAG_EN={"радость":"joy","счастье":"happiness","лёгкос�
 let lang="ru";
 try{const l=localStorage.getItem("fcknggn-dev-lang");if(l==="en"||l==="ru")lang=l;}catch(e){}
 const t=k=>STR[lang][k];
+function cycW(n){if(lang==="en")return n===1?"cycle":"cycles";return n%10===1&&n%100!==11?"твоему циклу":"твоим циклам";}
+const basis=I=>t("basedOn").replace("{n}",I.nCyc).replace("{c}",cycW(I.nCyc));
 function daysW(n){if(lang==="en")return n===1?"day":"days";const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return "день";if(m10>=2&&m10<=4&&(m100<12||m100>14))return "дня";return "дней";}
 const nd=n=>n+" "+daysW(n);
 const tagLabel=x=>lang==="en"?(TAG_EN[x]||x):x;
@@ -478,7 +481,7 @@ function info(){
   const pls=s.slice(-6).map(periodLen);
   const avgP=pls.length?Math.round(pls.reduce((a,b)=>a+b,0)/pls.length):5;
   const last=s.length?s[s.length-1]:null;
-  return {s,avg,avgKnown:recent.length>0,avgP,avgPKnown:pls.length>0,last,next:last?addDays(last,avg):null};
+  return {s,avg,avgKnown:recent.length>0,nCyc:recent.length,avgP,avgPKnown:pls.length>0,last,next:last?addDays(last,avg):null};
 }
 function phaseOfDay(cd,L,P){if(cd<=P)return "men";const O=L-14;if(cd>=O-1&&cd<=O+1)return "ovu";if(cd<O-1)return "fol";return "lut";}
 function cycleAt(k,I){
@@ -604,7 +607,8 @@ function renderRing(I){
     di.appendChild(el("div","l1",when+t("day")+" "+c.cd));
   }else di.appendChild(el("div","l2",t("noCycle")));
   if(I.next){const left=diff(I.next,todayKey);
-    di.appendChild(el("div","l2",left>=0?(t("nextPeriod")+": "+fmt(I.next,{day:"numeric",month:"long"})+(lang==="en"?" (in "+nd(left)+")":" (через "+nd(left)+")")):(t("late")+" · "+t("expectedWas")+" "+fmt(I.next))));}
+    di.appendChild(el("div","l2",left>=0?(t("nextPeriod")+": "+fmt(I.next,{day:"numeric",month:"long"})+(lang==="en"?" (in "+nd(left)+")":" (через "+nd(left)+")")):(t("late")+" · "+t("expectedWas")+" "+fmt(I.next))));
+    di.appendChild(el("div","l3",I.nCyc?t("fc")+" "+basis(I):t("noBasis")));}
 }
 function chipsFor(e,box){
   const ch=el("div","chips");
@@ -628,7 +632,7 @@ function tilesInto(box){
   const p=el("div","panel tile bg-hen");
   const row=el("div","avgs");
   const c1=el("div");c1.append(el("b",null,nd(I.avgP)),el("span",null,I.avgPKnown?t("avgPeriod"):t("avgPeriod")+" ("+t("byDefault")+")"));
-  const c2=el("div");c2.append(el("b",null,nd(I.avg)),el("span",null,I.avgKnown?t("avgCycle"):t("avgCycle")+" ("+t("byDefault")+")"));
+  const c2=el("div");c2.append(el("b",null,nd(I.avg)),el("span",null,I.avgKnown?t("avgCycle")+" ("+basis(I)+")":t("avgCycle")+" ("+t("byDefault")+")"));
   row.append(c1,c2);p.appendChild(row);box.appendChild(p);
   return I;
 }
