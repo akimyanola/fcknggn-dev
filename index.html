@@ -202,6 +202,19 @@ h3{font:700 13px/1.3 var(--body);margin:0}
 textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0;border-radius:14px;padding:10px 12px;width:100%;min-height:76px;resize:vertical}
 .care{font-size:13px;background:var(--pink-soft);border-radius:14px;padding:10px 12px}
 .status{font-size:13px;min-height:1.2em;font-weight:600}
+/* State pictures beside status messages: success hen, error hen, spinning hen while working */
+.status[data-state]{display:inline-flex;align-items:center;gap:8px}
+.status[data-state]::before{content:"";flex:none;width:44px;height:44px;border-radius:50%;background:center/cover;box-shadow:0 2px 8px rgba(30,45,15,.2)}
+.status[data-state=ok]::before{background-image:url(img/state-ok.webp)}
+.status[data-state=err]::before{background-image:url(img/state-error.webp)}
+.status[data-state=wait]::before{background-image:url(img/i-hen.png);width:36px;height:36px}
+.status[data-state=""]::before{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .status[data-state=ok]::before,.status[data-state=err]::before{animation:pop .35s ease-out}
+  .status[data-state=wait]::before{animation:spin 1s linear infinite}
+}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:no-preference){.chip,.scale button,.cell,.wday,.fchip{transition:background .15s,color .15s}}
 </style>
@@ -338,7 +351,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
 const STR={
  ru:{hello:"Моя хорошая, привет!",howAreYou:"Как ты сегодня, моя радость?",prevWeek:"Предыдущая неделя",nextWeek:"Следующая неделя",prevMonth:"Предыдущий месяц",nextMonth:"Следующий месяц",
   today:"Сегодня",day:"День",cycleDay:"День цикла",noCycle:"Отметь первый день месячных, чтобы увидеть цикл",nextPeriod:"Следующие месячные",expected:"ожидаются",late:"Задерживаются",expectedWas:"ожидались",
-  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",demoShow:"Показать пример",demoHide:"Убрать пример",demoOn:"Это пример с выдуманными записями. Твои настоящие записи спрятаны и вернутся, когда уберёшь пример.",demoOffer:"Записей пока нет. Посмотри, как приложение выглядит через несколько месяцев.",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
+  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",restoring:"Восстанавливаю…",demoShow:"Показать пример",demoHide:"Убрать пример",demoOn:"Это пример с выдуманными записями. Твои настоящие записи спрятаны и вернутся, когда уберёшь пример.",demoOffer:"Записей пока нет. Посмотри, как приложение выглядит через несколько месяцев.",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
   statsTile:"Статистика",statsTileText:"месячные и настроение по циклам",myCycles:"Мои циклы",markPeriod:"Отметить месячные",history:"История",all:"Все",fPeriod:"Месячные",fMood:"Настроение",
   ongoing:"идёт",noHistory:"Здесь появятся твои циклы, как только ты отметишь месячные.",avgMood:"ср.",emoByPhase:"Эмоции по фазам",daysWithEmo:"дней с эмоциями",noData:"нет данных",
   emoEmpty:"Статистика начнёт собираться, когда ты будешь отмечать чувства и месячные. Для первых выводов нужен хотя бы один полный цикл.",
@@ -354,7 +367,7 @@ const STR={
   groups:["Чувства","Тело","День"],removeOpt:"Убрать вариант",title:"fcknggn",lang:"EN"},
  en:{hello:"Hi, my lovely!",howAreYou:"How are you today, my sweetheart?",prevWeek:"Previous week",nextWeek:"Next week",prevMonth:"Previous month",nextMonth:"Next month",
   today:"Today",day:"Day",cycleDay:"Cycle day",noCycle:"Mark the first day of your period to see your cycle",nextPeriod:"Next period",expected:"expected",late:"Late",expectedWas:"was expected",
-  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",demoShow:"Show an example",demoHide:"Remove example",demoOn:"This is an example with made-up entries. Your real entries are hidden and come back when you remove the example.",demoOffer:"No entries yet. See how the app looks after a few months.",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
+  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",restoring:"Restoring…",demoShow:"Show an example",demoHide:"Remove example",demoOn:"This is an example with made-up entries. Your real entries are hidden and come back when you remove the example.",demoOffer:"No entries yet. See how the app looks after a few months.",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
   statsTile:"Statistics",statsTileText:"period and mood by cycle",myCycles:"My cycles",markPeriod:"Log period",history:"History",all:"All",fPeriod:"Period",fMood:"Mood",
   ongoing:"ongoing",noHistory:"Your cycles will appear here once you log a period.",avgMood:"avg",emoByPhase:"Feelings by phase",daysWithEmo:"days with feelings",noData:"no data",
   emoEmpty:"Statistics will build up as you log feelings and periods. At least one full cycle is needed for first patterns.",
@@ -458,13 +471,13 @@ function initStore(){note("device");}
 async function persist(key,entry){
   if(entry){entries[key]=entry;deleted.delete(key);}else{delete entries[key];deleted.add(key);}
   saveLocal();
-  if(col){try{if(entry)await col.doc(key).set(entry);else await col.doc(key).delete();}catch(e){status(t("saveFail"));return false;}}
+  if(col){try{if(entry)await col.doc(key).set(entry);else await col.doc(key).delete();}catch(e){say("status","saveFail");return false;}}
   return true;
 }
 async function saveSettings(){
   try{localStorage.setItem(LSK+"-settings",JSON.stringify(settings));}catch(e){}
   renderSheet();
-  if(col){try{await col.doc("_settings").set(settings);}catch(e){status(t("saveFail"));}}
+  if(col){try{await col.doc("_settings").set(settings);}catch(e){say("status","saveFail");}}
 }
 
 /* ---------- tags & emotions ---------- */
@@ -472,7 +485,7 @@ function groupsNow(){return TAG_GROUPS.map((l,i)=>l.filter(x=>!settings.hidden.i
 function feelingsOf(e){if(!e||!e.tags)return [];const f=new Set(TAG_GROUPS[0].concat(settings.custom[0]));return e.tags.filter(x=>f.has(x));}
 function hasEmotion(e){return !!(e&&(e.mood||feelingsOf(e).length));}
 function emoFor(e){if(!e||!e.tags||!e.tags.length)return null;let best=null,bs=0;EMO.forEach(x=>{const s=x.tags.filter(y=>e.tags.includes(y)).length;if(s>bs){bs=s;best=x;}});return best;}
-function imgFor(e,k){if(e&&e.sex)return "sex.gif";if(k){const c=cycleAt(k);if(c&&c.phase==="ovu")return "ovulation.gif";}const m=emoFor(e);if(m)return m.img+".webp";return ((e&&e.flow>0)?"hen":"hills")+".webp";}
+function imgFor(e,k){if(!Object.keys(entries).length)return "state-empty.webp";if(e&&e.sex)return "sex.gif";if(k){const c=cycleAt(k);if(c&&c.phase==="ovu")return "ovulation.gif";}const m=emoFor(e);if(m)return m.img+".webp";return ((e&&e.flow>0)?"hen":"hills")+".webp";}
 
 /* ---------- cycle math ---------- */
 const isPeriod=k=>!!(entries[k]&&entries[k].flow>=2);
@@ -679,10 +692,10 @@ function renderPartner(){
 }
 $("pSave").addEventListener("click",()=>{
   const ph=$("pPhone").value.trim();const d=phoneDigits(ph).replace("+","");
-  if(ph&&(d.length<7||!phoneDigits(ph).startsWith("+")&&d.length<10)){$("pStatus").textContent=t("phoneBad");return;}
+  if(ph&&(d.length<7||!phoneDigits(ph).startsWith("+")&&d.length<10)){say("pStatus","phoneBad");return;}
   const txt=$("pText").value.trim();
   settings.partner={phone:ph,channel:settings.partner.channel,text:(txt&&txt!==t("partnerDefault"))?txt:""};
-  saveSettings();$("pStatus").textContent=t("partnerSaved");renderToday();
+  saveSettings();say("pStatus","partnerSaved");renderToday();
 });
 $("logBtn").addEventListener("click",()=>openSheet(homeDay));
 
@@ -810,13 +823,17 @@ $("copy").addEventListener("click",async()=>{
     if(e.sex)parts.push(t("sex").toLowerCase()+": "+sexLabel(e.sex));
     if(e.tags&&e.tags.length)parts.push(e.tags.map(tagLabel).join(", "));if(e.note)parts.push("«"+e.note.replace(/\s+/g," ")+"»");
     lines.push(parts.join(" · "));});
-  try{await navigator.clipboard.writeText(lines.join("\n"));$("copyStatus").textContent=t("copied");}catch(e){$("copyStatus").textContent=t("copyFail");}
+  try{await navigator.clipboard.writeText(lines.join("\n"));say("copyStatus","copied");}catch(e){say("copyStatus","copyFail");}
 });
 
 /* ---------- SHEET ---------- */
 function blank(){return {flow:0,mood:null,energy:null,anxiety:null,sex:null,tags:[],note:""};}
 const isBlank=d=>!d.sex&&!d.flow&&!d.mood&&!d.energy&&!d.anxiety&&!(d.tags&&d.tags.length)&&!(d.note&&d.note.trim());
-function status(x){$("status").textContent=x;}
+const OK_K=new Set(["saved","cleared","copied","partnerSaved","exported","importOk"]);
+const ERR_K=new Set(["saveFail","copyFail","phoneBad","importFail"]);
+const WAIT_K=new Set(["saving","restoring"]);
+function say(id,k,extra){const e=$(id);e.textContent=k?t(k)+(extra||""):"";e.dataset.state=OK_K.has(k)?"ok":ERR_K.has(k)?"err":WAIT_K.has(k)?"wait":"";}
+function status(x){const e=$("status");e.textContent=x;e.dataset.state="";}
 function loadDraft(){const e=entries[sheetDay];draft=e?JSON.parse(JSON.stringify(e)):blank();if(!draft.tags)draft.tags=[];dirty=false;renderSheet();}
 let lastFocus=null;
 function openSheet(k){sheetDay=k;editTags=false;lastFocus=document.activeElement;status("");loadDraft();$("scrim").hidden=false;document.body.style.overflow="hidden";$("shClose").focus();}
@@ -881,14 +898,14 @@ $("note").addEventListener("input",e=>{draft.note=e.target.value;dirty=true;clea
 $("note").addEventListener("blur",()=>{if(dirty){clearTimeout(noteTimer);commit();}});
 async function commit(){
   const key=sheetDay;if(!key)return;
-  if(isBlank(draft)){if(entries[key]){await persist(key,null);status(t("cleared"));}dirty=false;renderSheet();renderAll();return;}
+  if(isBlank(draft)){if(entries[key]){await persist(key,null);say("status","cleared");}dirty=false;renderSheet();renderAll();return;}
   const e=Object.assign({},JSON.parse(JSON.stringify(draft)),{date:key,updated:new Date().toISOString()});
   entries[key]=e;dirty=false;renderSheet();renderAll();
-  status(t("saving"));
+  say("status","saving");
   const ok=await persist(key,e);
-  if(ok&&sheetDay===key)status(t("saved"));
+  if(ok&&sheetDay===key)say("status","saved");
 }
-$("clearDay").addEventListener("click",async()=>{const k=sheetDay;await persist(k,null);loadDraft();status(t("cleared"));renderAll();});
+$("clearDay").addEventListener("click",async()=>{const k=sheetDay;await persist(k,null);loadDraft();say("status","cleared");renderAll();});
 
 /* ---------- background: grid of square chicken videos, each starting 1 s after the previous ---------- */
 (function(){
@@ -925,21 +942,22 @@ $("exportBtn").addEventListener("click",async()=>{
   const blob=new Blob([data],{type:"application/json"});
   try{
     const file=new File([blob],name,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});$("backupStatus").textContent=t("exported");return;}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});say("backupStatus","exported");return;}
   }catch(e){if(e&&e.name==="AbortError")return;}
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),4000);$("backupStatus").textContent=t("exported");
+  setTimeout(()=>URL.revokeObjectURL(url),4000);say("backupStatus","exported");
 });
 $("importFile").addEventListener("change",async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
+  say("backupStatus","restoring");const minWait=new Promise(r=>setTimeout(r,700)); /* keep the loading state visible */
   try{
-    const o=JSON.parse(await f.text());const src=o&&o.entries?o.entries:o;let n=0;
+    const o=JSON.parse(await f.text());await minWait;const src=o&&o.entries?o.entries:o;let n=0;
     Object.keys(src||{}).forEach(k=>{if(DATE_RE.test(k)&&src[k]&&typeof src[k]==="object"){entries[k]=src[k];n++;}});
     if(!n)throw new Error("empty");
     if(o.settings)settings=normSettings(o.settings);
     saveLocal();try{localStorage.setItem(LSK+"-settings",JSON.stringify(settings));}catch(_){}
-    $("backupStatus").textContent=t("importOk")+" ("+n+")";renderAll();
-  }catch(err){$("backupStatus").textContent=t("importFail");}
+    say("backupStatus","importOk"," ("+n+")");renderAll();
+  }catch(err){await minWait;say("backupStatus","importFail");}
   e.target.value="";
 });
 
