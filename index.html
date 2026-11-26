@@ -661,11 +661,13 @@ function renderToday(){
 /* ---------- warn your love ---------- */
 const partnerText=()=>settings.partner.text||t("partnerDefault");
 const phoneDigits=p=>(p||"").replace(/[^\d+]/g,"").replace(/(?!^)\+/g,"");
+const HARD_TAGS=["плакала","злость","раздражение","тревога","апатия","грусть","тёмные мысли"];
 function hardToday(I){
   const e=entries[todayKey];
   if(e&&e.mood&&e.mood<=2)return "today";
-  if(e&&e.tags&&["плакала","злость","раздражение","тревога","апатия","грусть","тёмные мысли"].some(x=>e.tags.includes(x))&&!(e.mood&&e.mood>=4))return "today";
-  for(let i=1;i<=2;i++){const k=addDays(todayKey,i);const f=forecastFor(k,I);if(f&&f.length)return "soon";}
+  if(e&&e.tags&&HARD_TAGS.some(x=>e.tags.includes(x))&&!(e.mood&&e.mood>=4))return "today";
+  /* only a forecast of hard feelings counts; recurring joy must not trigger the warning */
+  for(let i=1;i<=2;i++){const k=addDays(todayKey,i);const f=forecastFor(k,I);if(f&&f.some(x=>HARD_TAGS.includes(x)))return "soon";}
   return null;
 }
 function warnUrl(){
