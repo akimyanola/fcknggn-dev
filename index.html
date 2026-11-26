@@ -217,6 +217,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
       <h1 id="hello" class="titlepill" data-t="hello"></h1>
       <button class="lang" id="langBtn" type="button"></button>
     </div>
+    <div class="panel bg-feathers warn" id="demoCard" hidden></div>
     <div class="panel bg-hills" id="weekPanel">
       <div class="weekhead">
         <button class="iconbtn" id="wPrev" type="button" data-tl="prevWeek">‹</button>
@@ -287,6 +288,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
       <h2 data-t="about"></h2>
       <p class="small" style="margin:0" data-t="disclaimer"></p>
       <a class="small" href="privacy.html" data-t="privacy" style="color:var(--ink);font-weight:700"></a>
+      <div class="row"><button class="pillbtn" id="demoBtn" type="button"></button></div>
     </div>
     <p class="small" id="storeNote" style="margin:0;justify-self:start;border-radius:14px;background:url(img/lime.webp) center/300px;padding:8px 12px"></p>
   </section>
@@ -336,7 +338,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
 const STR={
  ru:{hello:"Моя хорошая, привет!",howAreYou:"Как ты сегодня, моя радость?",prevWeek:"Предыдущая неделя",nextWeek:"Следующая неделя",prevMonth:"Предыдущий месяц",nextMonth:"Следующий месяц",
   today:"Сегодня",day:"День",cycleDay:"День цикла",noCycle:"Отметь первый день месячных, чтобы увидеть цикл",nextPeriod:"Следующие месячные",expected:"ожидаются",late:"Задерживаются",expectedWas:"ожидались",
-  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
+  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",demoShow:"Показать пример",demoHide:"Убрать пример",demoOn:"Это пример с выдуманными записями. Твои настоящие записи спрятаны и вернутся, когда уберёшь пример.",demoOffer:"Записей пока нет. Посмотри, как приложение выглядит через несколько месяцев.",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
   statsTile:"Статистика",statsTileText:"месячные и настроение по циклам",myCycles:"Мои циклы",markPeriod:"Отметить месячные",history:"История",all:"Все",fPeriod:"Месячные",fMood:"Настроение",
   ongoing:"идёт",noHistory:"Здесь появятся твои циклы, как только ты отметишь месячные.",avgMood:"ср.",emoByPhase:"Эмоции по фазам",daysWithEmo:"дней с эмоциями",noData:"нет данных",
   emoEmpty:"Статистика начнёт собираться, когда ты будешь отмечать чувства и месячные. Для первых выводов нужен хотя бы один полный цикл.",
@@ -352,7 +354,7 @@ const STR={
   groups:["Чувства","Тело","День"],removeOpt:"Убрать вариант",title:"fcknggn",lang:"EN"},
  en:{hello:"Hi, my lovely!",howAreYou:"How are you today, my sweetheart?",prevWeek:"Previous week",nextWeek:"Next week",prevMonth:"Previous month",nextMonth:"Next month",
   today:"Today",day:"Day",cycleDay:"Cycle day",noCycle:"Mark the first day of your period to see your cycle",nextPeriod:"Next period",expected:"expected",late:"Late",expectedWas:"was expected",
-  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
+  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",demoShow:"Show an example",demoHide:"Remove example",demoOn:"This is an example with made-up entries. Your real entries are hidden and come back when you remove the example.",demoOffer:"No entries yet. See how the app looks after a few months.",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
   statsTile:"Statistics",statsTileText:"period and mood by cycle",myCycles:"My cycles",markPeriod:"Log period",history:"History",all:"All",fPeriod:"Period",fMood:"Mood",
   ongoing:"ongoing",noHistory:"Your cycles will appear here once you log a period.",avgMood:"avg",emoByPhase:"Feelings by phase",daysWithEmo:"days with feelings",noData:"no data",
   emoEmpty:"Statistics will build up as you log feelings and periods. At least one full cycle is needed for first patterns.",
@@ -439,14 +441,18 @@ function mondayOf(k){const d=fromKey(k);return addDays(k,-((d.getDay()+6)%7));}
 
 /* ---------- storage ---------- */
 const LS="fcknggn-dev-v1";
+/* Demo mode keeps made-up entries under separate keys, so real entries are never read or overwritten. */
+const DEMO_FLAG="fcknggn-dev-demo";
+let demo=false;try{demo=localStorage.getItem(DEMO_FLAG)==="1";}catch(e){}
+let LSK=demo?LS+"-demo":LS;
 const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
 function normSettings(x){x=x||{};const c=Array.isArray(x.custom)?x.custom:[];return {custom:[0,1,2].map(i=>Array.isArray(c[i])?c[i].filter(s=>typeof s==="string"):[]),hidden:Array.isArray(x.hidden)?x.hidden.filter(s=>typeof s==="string"):[],partner:normPartner(x.partner)};}
 function normPartner(p){p=p||{};return {phone:typeof p.phone==="string"?p.phone:"",channel:p.channel==="sms"?"sms":"whatsapp",text:typeof p.text==="string"?p.text:""};}
 function loadLocal(){
-  try{const s=localStorage.getItem(LS);if(s){const o=JSON.parse(s)||{};Object.keys(o).forEach(k=>{if(DATE_RE.test(k))entries[k]=o[k];});}}catch(e){}
-  try{const s=localStorage.getItem(LS+"-settings");if(s)settings=normSettings(JSON.parse(s));}catch(e){}
+  try{const s=localStorage.getItem(LSK);if(s){const o=JSON.parse(s)||{};Object.keys(o).forEach(k=>{if(DATE_RE.test(k))entries[k]=o[k];});}}catch(e){}
+  try{const s=localStorage.getItem(LSK+"-settings");if(s)settings=normSettings(JSON.parse(s));}catch(e){}
 }
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(entries));}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LSK,JSON.stringify(entries));}catch(e){}}
 function note(k){storeState=k;$("storeNote").textContent=t(k);}
 function initStore(){note("device");}
 async function persist(key,entry){
@@ -456,7 +462,7 @@ async function persist(key,entry){
   return true;
 }
 async function saveSettings(){
-  try{localStorage.setItem(LS+"-settings",JSON.stringify(settings));}catch(e){}
+  try{localStorage.setItem(LSK+"-settings",JSON.stringify(settings));}catch(e){}
   renderSheet();
   if(col){try{await col.doc("_settings").set(settings);}catch(e){status(t("saveFail"));}}
 }
@@ -931,7 +937,7 @@ $("importFile").addEventListener("change",async e=>{
     Object.keys(src||{}).forEach(k=>{if(DATE_RE.test(k)&&src[k]&&typeof src[k]==="object"){entries[k]=src[k];n++;}});
     if(!n)throw new Error("empty");
     if(o.settings)settings=normSettings(o.settings);
-    saveLocal();try{localStorage.setItem(LS+"-settings",JSON.stringify(settings));}catch(_){}
+    saveLocal();try{localStorage.setItem(LSK+"-settings",JSON.stringify(settings));}catch(_){}
     $("backupStatus").textContent=t("importOk")+" ("+n+")";renderAll();
   }catch(err){$("backupStatus").textContent=t("importFail");}
   e.target.value="";
@@ -944,9 +950,55 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){
   window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update();});}).catch(()=>{});});
 }
 
+/* ---------- demo entries ---------- */
+/* Made-up cycles ending today: 4 full cycles (29, 27, 28, 28 days) and the current one on day 24,
+   so the cycle ring, forecast, feelings by phase and the hard-days hint all have something to show. */
+function demoEntries(){
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const lens=[29,27,28,28];const out={};
+  let start=addDays(todayKey,-23-lens.reduce((a,b)=>a+b,0));
+  const cycles=lens.map(L=>{const c={start,L};start=addDays(start,L);return c;});
+  cycles.push({start,L:28,current:true});
+  cycles.forEach(({start,L,current})=>{
+    for(let cd=1;cd<=L;cd++){
+      const k=addDays(start,cd-1);if(k>todayKey)break;
+      const e={flow:0,mood:null,energy:null,anxiety:null,sex:null,tags:[],note:"",demo:true};
+      const ov=L-14,pms=cd>=L-3;
+      if(cd<=5){e.flow=[3,4,3,2,1][cd-1];e.mood=cd<=2?2:3;e.energy=cd<=2?1:3;e.anxiety=2;if(cd<=2)e.tags.push("боль внизу живота","нет сил");e.tags.push(cd<=2?pick(["апатия","грусть","плакала"]):pick(["спокойствие","апатия"]));}
+      else if(Math.abs(cd-ov)<=1){e.mood=5;e.energy=4;e.anxiety=1;e.tags.push("желанная","радость");if(cd===ov)e.sex="protected";}
+      else if(pms){e.mood=2;e.energy=2;e.anxiety=4;e.tags.push("раздражение","тревога");if(cd>=L-1)e.tags.push("плакала","грусть");if(rnd()<.5)e.tags.push("тянуло на сладкое");}
+      else{if(!current&&rnd()<.35)continue;e.mood=pick([3,4,4,5]);e.energy=pick([3,4,4]);e.anxiety=pick([1,2,2]);
+        e.tags.push(pick(cd<ov?["спокойствие","радость","счастье"]:["спокойствие","радость"]));e.tags.push(pick(["работала над диссертацией","прогулка","спорт","много дел","время для себя"]));}
+      if(cd===3)e.note=lang==="en"?"Example note: stayed home with tea.":"Пример заметки: весь день дома с чаем.";
+      out[k]=Object.assign(e,{date:k});
+    }
+  });
+  return out;
+}
+function setDemo(on){
+  demo=on;LSK=on?LS+"-demo":LS;
+  try{if(on)localStorage.setItem(DEMO_FLAG,"1");else{localStorage.removeItem(DEMO_FLAG);localStorage.removeItem(LS+"-demo");localStorage.removeItem(LS+"-demo-settings");}}catch(e){}
+  entries={};settings={custom:[[],[],[]],hidden:[],partner:{phone:"",channel:"whatsapp",text:""}};fcCache=null;
+  if(on){entries=demoEntries();saveLocal();}else loadLocal();
+  homeDay=todayKey;calDay=todayKey;weekStart=mondayOf(todayKey);calMonth=fromKey(todayKey);calMonth.setDate(1);
+  show("today");renderAll();window.scrollTo(0,0);
+}
+function renderDemo(){
+  const card=$("demoCard");card.innerHTML="";
+  const empty=!Object.keys(entries).length;
+  card.hidden=!demo&&!empty;
+  if(!card.hidden){card.appendChild(el("span","t",demo?t("demoOn"):t("demoOffer")));
+    const b=el("button","pillbtn",demo?t("demoHide"):t("demoShow"));b.type="button";b.addEventListener("click",()=>setDemo(!demo));card.appendChild(b);}
+  $("demoBtn").textContent=demo?t("demoHide"):t("demoShow");
+}
+$("demoBtn").addEventListener("click",()=>setDemo(!demo));
+
 /* ---------- boot ---------- */
-function renderAll(){renderToday();renderCalendar();renderStats();}
-loadLocal();applyStatic();
+function renderAll(){renderToday();renderCalendar();renderStats();renderDemo();}
+loadLocal();
+if(demo){entries=demoEntries();saveLocal();} /* rebuilt on every open so the example always ends today */
+applyStatic();
 show(location.hash.slice(1)||"today");
 renderAll();initStore();
 })();
