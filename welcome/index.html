@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -133,7 +133,7 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 <main class="page">
-  <div class="topbar"><button class="lang" id="langBtn" type="button">EN</button></div>
+  <div class="topbar"><button class="lang" id="langBtn" type="button">RU</button></div>
 
   <section class="panel hero" aria-labelledby="t-name">
     <img src="../img/badge-v2.webp" alt="">
@@ -425,7 +425,8 @@ decl:[
 }
 };
 
-let lang=location.hash.indexOf("en")>-1?"en":"ru";
+/* English by default; the #ru link (or the button) switches to Russian */
+let lang=location.hash==="#ru"?"ru":"en";
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)fill(e,txt);return e;}
 /* puts text into a node, highlighting [to be filled] parts */
 function fill(node,txt){
