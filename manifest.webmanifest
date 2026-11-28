@@ -1,6 +1,6 @@
 {
-  "name": "fcknggn — черновик",
-  "short_name": "fcknggn dev",
+  "name": "fcknggn",
+  "short_name": "fcknggn",
   "description": "Трекер цикла и настроения. Все записи хранятся только на твоём телефоне.",
   "lang": "ru",
   "start_url": "./index.html#today",
@@ -11,19 +11,19 @@
   "theme_color": "#c2ce86",
   "icons": [
     {
-      "src": "icons/icon-192-v2.png",
+      "src": "icons/icon-192-v3.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512-v2.png",
+      "src": "icons/icon-512-v3.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512-v2.png",
+      "src": "icons/icon-maskable-512-v3.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

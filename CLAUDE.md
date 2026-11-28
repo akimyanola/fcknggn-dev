@@ -2,7 +2,7 @@
 
 This repository is a **sandbox copy** of the cycle and mood tracker fcknggn. The owner uses it to try changes safely. The real app lives in a separate repository (akimyanola/fcknggn) and must not be touched from here unless the owner explicitly asks.
 
-Live sandbox: https://akimyanola.github.io/fcknggn-dev/ (GitHub Pages, branch `main`, root folder). A pink «черновик» label at the top marks it as the sandbox.
+Live sandbox: https://akimyanola.github.io/fcknggn-dev/ (GitHub Pages, branch `main`, root folder). It is the owner's assignment submission, so it carries no «черновик» label (removed 2026-11-28).
 
 ## How to work with the owner
 - Talk to her in Russian, warmly and plainly, without technical jargon. She is a designer, not a developer.
