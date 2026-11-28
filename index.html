@@ -352,7 +352,7 @@ textarea{font:inherit;color:var(--ink);background:rgba(255,255,255,.85);border:0
 const STR={
  ru:{hello:"Моя хорошая, привет!",howAreYou:"Как ты сегодня, моя радость?",prevWeek:"Предыдущая неделя",nextWeek:"Следующая неделя",prevMonth:"Предыдущий месяц",nextMonth:"Следующий месяц",
   today:"Сегодня",day:"День",cycleDay:"День цикла",noCycle:"Отметь первый день месячных, чтобы увидеть цикл",nextPeriod:"Следующие месячные",expected:"ожидаются",late:"Задерживаются",lateBy:"задержка",missedHint:"Похоже, последние месячные не отмечены. Отметь их в календаре, и круг пересчитается.",expectedWas:"ожидались",
-  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",restoring:"Восстанавливаю…",aboutProject:"О проекте: спецификация, план проверки и декларация об ИИ",demoShow:"Показать пример",demoHide:"Убрать пример",demoOn:"Это пример с выдуманными записями. Твои настоящие записи спрятаны и вернутся, когда уберёшь пример.",demoOffer:"Записей пока нет. Посмотри, как приложение выглядит через несколько месяцев.",basedOn:"по {n} {c}",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
+  marked:"Отмечено",nothing:"Пока ничего не отмечено.",avgPeriod:"средняя длина месячных",avgCycle:"средняя длина цикла",byDefault:"пока по умолчанию",restoring:"Восстанавливаю…",aboutProject:"О проекте: спецификация, план проверки и декларация об ИИ",demoShow:"Показать пример",demoHide:"Убрать пример",demoOn:"Это пример с выдуманными записями. Твои настоящие записи спрятаны и вернутся, когда уберёшь пример.",demoOffer:"Записей пока нет. Посмотри, как приложение выглядит через несколько месяцев.",basedOn:"по {n} {c}",inDays:"через {d}",anyDay:"могут начаться в любой из этих дней",fc:"прогноз",noBasis:"прогноз пока по умолчанию: 28 дней, полных циклов ещё нет",
   statsTile:"Статистика",statsTileText:"месячные и настроение по циклам",myCycles:"Мои циклы",markPeriod:"Отметить месячные",history:"История",all:"Все",fPeriod:"Месячные",fMood:"Настроение",
   ongoing:"идёт",noHistory:"Здесь появятся твои циклы, как только ты отметишь месячные.",avgMood:"ср.",emoByPhase:"Эмоции по фазам",daysWithEmo:"дней с эмоциями",noData:"нет данных",
   emoEmpty:"Статистика начнёт собираться, когда ты будешь отмечать чувства и месячные. Для первых выводов нужен хотя бы один полный цикл.",
@@ -368,7 +368,7 @@ const STR={
   groups:["Чувства","Тело","День"],removeOpt:"Убрать вариант",title:"fcknggn",lang:"EN"},
  en:{hello:"Hi, my lovely!",howAreYou:"How are you today, my sweetheart?",prevWeek:"Previous week",nextWeek:"Next week",prevMonth:"Previous month",nextMonth:"Next month",
   today:"Today",day:"Day",cycleDay:"Cycle day",noCycle:"Mark the first day of your period to see your cycle",nextPeriod:"Next period",expected:"expected",late:"Late",lateBy:"late by",missedHint:"Looks like your last period isn't logged. Mark it in the calendar and the circle will recalculate.",expectedWas:"was expected",
-  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",restoring:"Restoring…",aboutProject:"About the project: specification, verification plan and AI declaration",demoShow:"Show an example",demoHide:"Remove example",demoOn:"This is an example with made-up entries. Your real entries are hidden and come back when you remove the example.",demoOffer:"No entries yet. See how the app looks after a few months.",basedOn:"based on {n} {c}",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
+  marked:"Logged",nothing:"Nothing logged yet.",avgPeriod:"average period",avgCycle:"average cycle",byDefault:"default for now",restoring:"Restoring…",aboutProject:"About the project: specification, verification plan and AI declaration",demoShow:"Show an example",demoHide:"Remove example",demoOn:"This is an example with made-up entries. Your real entries are hidden and come back when you remove the example.",demoOffer:"No entries yet. See how the app looks after a few months.",basedOn:"based on {n} {c}",inDays:"in {d}",anyDay:"could start any of these days",fc:"forecast",noBasis:"default forecast for now: 28 days, no full cycle logged yet",
   statsTile:"Statistics",statsTileText:"period and mood by cycle",myCycles:"My cycles",markPeriod:"Log period",history:"History",all:"All",fPeriod:"Period",fMood:"Mood",
   ongoing:"ongoing",noHistory:"Your cycles will appear here once you log a period.",avgMood:"avg",emoByPhase:"Feelings by phase",daysWithEmo:"days with feelings",noData:"no data",
   emoEmpty:"Statistics will build up as you log feelings and periods. At least one full cycle is needed for first patterns.",
@@ -438,6 +438,7 @@ const diff=(a,b)=>Math.round((utc(a)-utc(b))/864e5);
 const addDays=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return toKey(d);};
 const todayKey=toKey(new Date());
 const fmt=(k,o)=>fromKey(k).toLocaleDateString(loc(),o||{day:"numeric",month:"long"});
+const fmtRange=(a,b)=>{try{return new Intl.DateTimeFormat(loc(),{day:"numeric",month:"long"}).formatRange(fromKey(a),fromKey(b));}catch(_){return fmt(a)+" – "+fmt(b);}};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
 
@@ -501,7 +502,9 @@ function info(){
   const pls=s.slice(-6).map(periodLen);
   const avgP=pls.length?Math.round(pls.reduce((a,b)=>a+b,0)/pls.length):5;
   const last=s.length?s[s.length-1]:null;
-  return {s,avg,avgKnown:recent.length>0,nCyc:recent.length,avgP,avgPKnown:pls.length>0,last,next:last?addDays(last,avg):null};
+  /* how many days either side of the forecast: from the spread of recent cycles, wider with little data */
+  const w=recent.length>=3?Math.min(5,Math.max(1,Math.ceil((Math.max(...recent)-Math.min(...recent))/2))):recent.length?2:3;
+  return {s,avg,avgKnown:recent.length>0,nCyc:recent.length,avgP,avgPKnown:pls.length>0,last,next:last?addDays(last,avg):null,w};
 }
 function phaseOfDay(cd,L,P){if(cd<=P)return "men";const O=L-14;if(cd>=O-1&&cd<=O+1)return "ovu";if(cd<O-1)return "fol";return "lut";}
 function cycleAt(k,I){
@@ -627,8 +630,9 @@ function renderRing(I){
     di.appendChild(el("div","l1",when+t("day")+" "+c.cd+(c.cd>c.L&&c.late?" · "+t("lateBy")+" "+nd(c.cd-c.L):"")));
     if(c.late&&c.cd>45)di.appendChild(el("div","l2",t("missedHint")));
   }else di.appendChild(el("div","l2",t("noCycle")));
-  if(I.next){const left=diff(I.next,todayKey);
-    di.appendChild(el("div","l2",left>=0?(t("nextPeriod")+": "+fmt(I.next,{day:"numeric",month:"long"})+(lang==="en"?" (in "+nd(left)+")":" (через "+nd(left)+")")):(t("late")+" · "+t("expectedWas")+" "+fmt(I.next))));
+  if(I.next){const left=diff(I.next,todayKey),lo=left-I.w,hi=left+I.w;
+    const when2=lo>0?" ("+t("inDays").replace("{d}",lo+"–"+nd(hi)).replace(/ /g,"\u00a0")+")":" ("+t("anyDay")+")";
+    di.appendChild(el("div","l2",hi>=0?(t("nextPeriod")+": "+fmtRange(addDays(I.next,-I.w),addDays(I.next,I.w))+when2):(t("late")+" · "+t("expectedWas")+" "+fmtRange(addDays(I.next,-I.w),addDays(I.next,I.w)))));
     di.appendChild(el("div","l3",I.nCyc?t("fc")+" "+basis(I):t("noBasis")));}
 }
 function chipsFor(e,box){
