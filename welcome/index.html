@@ -84,6 +84,11 @@ h3{font-weight:800;font-size:17px;line-height:1.25}
 .ticks li{padding-left:30px;position:relative;font-weight:600}
 .ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:url(../img/logo.png) center/cover}
 .foot{text-align:center;display:grid;gap:8px;justify-items:center}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:10px;text-align:left}
+.howto{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 14px rgba(30,45,15,.12)}
+.howto h3{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--pink-deep)}
+.howto ol{margin:0;padding-left:22px;display:grid;gap:7px;line-height:1.4}
+@media (max-width:560px){.install{grid-template-columns:1fr}}
 .foot .url{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pink-deep);overflow-wrap:anywhere}
 .small{font-size:14px}
 /* assignment documents */
@@ -131,12 +136,22 @@ tr:last-child td{border-bottom:0}
   <div class="topbar"><button class="lang" id="langBtn" type="button">EN</button></div>
 
   <section class="panel hero" aria-labelledby="t-name">
-    <img src="../img/badge.webp" alt="">
+    <img src="../img/badge-v2.webp" alt="">
     <div>
       <h1 id="t-name">fcknggn</h1>
       <p class="tag" data-t="tagline"></p>
       <a class="cta" href="../" data-t="cta"></a>
       <p class="hint" data-t="hint"></p>
+    </div>
+  </section>
+
+  <section class="panel feathers stack" aria-labelledby="t-docs" id="docs">
+    <p class="kicker" style="color:#fff;text-shadow:0 1px 6px rgba(60,30,40,.5)" data-t="docsK"></p>
+    <h2 id="t-docs" class="quote" style="font-size:26px;max-width:none" data-t="docsH"></h2>
+    <div class="docs">
+      <details class="doc" id="spec"><summary><img src="../img/state-ok.webp" alt=""><span><b data-t="specT"></b><span data-t="specS"></span></span></summary><div class="docbody" data-doc="spec"></div></details>
+      <details class="doc" id="plan"><summary><img src="../img/state-error.webp" alt=""><span><b data-t="planT"></b><span data-t="planS"></span></span></summary><div class="docbody" data-doc="plan"></div></details>
+      <details class="doc" id="decl"><summary><img src="../img/i-hen.png" alt=""><span><b data-t="declT"></b><span data-t="declS"></span></span></summary><div class="docbody" data-doc="decl"></div></details>
     </div>
   </section>
 
@@ -197,20 +212,21 @@ tr:last-child td{border-bottom:0}
     <ul class="ticks"><li data-t="pr1"></li><li data-t="pr2"></li><li data-t="pr3"></li><li data-t="pr4"></li></ul>
   </section>
 
-  <section class="panel feathers stack" aria-labelledby="t-docs" id="docs">
-    <p class="kicker" style="color:#fff;text-shadow:0 1px 6px rgba(60,30,40,.5)" data-t="docsK"></p>
-    <h2 id="t-docs" class="quote" style="font-size:26px;max-width:none" data-t="docsH"></h2>
-    <div class="docs">
-      <details class="doc" id="spec"><summary><img src="../img/state-ok.webp" alt=""><span><b data-t="specT"></b><span data-t="specS"></span></span></summary><div class="docbody" data-doc="spec"></div></details>
-      <details class="doc" id="plan"><summary><img src="../img/state-error.webp" alt=""><span><b data-t="planT"></b><span data-t="planS"></span></span></summary><div class="docbody" data-doc="plan"></div></details>
-      <details class="doc" id="decl"><summary><img src="../img/i-hen.png" alt=""><span><b data-t="declT"></b><span data-t="declS"></span></span></summary><div class="docbody" data-doc="decl"></div></details>
-    </div>
-  </section>
-
   <section class="panel cream foot" aria-labelledby="t-try">
     <h2 id="t-try" data-t="tryH"></h2>
     <a class="url" href="../">akimyanola.github.io/fcknggn-dev</a>
     <p class="small" data-t="tryP"></p>
+    <div class="install">
+      <div class="howto">
+        <h3 data-t="iosT"></h3>
+        <ol><li data-t="ios1"></li><li data-t="ios2"></li><li data-t="ios3"></li><li data-t="ios4"></li></ol>
+      </div>
+      <div class="howto">
+        <h3 data-t="andT"></h3>
+        <ol><li data-t="and1"></li><li data-t="and2"></li><li data-t="and3"></li><li data-t="and4"></li></ol>
+      </div>
+    </div>
+    <p class="small" data-t="instNote"></p>
   </section>
 </main>
 
@@ -244,7 +260,10 @@ ru:{title:"fcknggn — добро пожаловать",lang:"EN",alt:"Лого�
  specT:"Спецификация",specS:"функция, ввод, результат, правила, отказы, четыре состояния",
  planT:"План проверки",planS:"проверки, расчёты, контраргументы, принято и отклонено",
  declT:"Декларация об использовании ИИ",declS:"какие инструменты, кто что сделал, какие данные",
- tryH:"Попробуй",tryP:"Открой ссылку на телефоне и добавь приложение на экран «Домой»."},
+ tryH:"Попробуй",tryP:"Открой ссылку на телефоне и поставь приложение на экран. Тогда оно открывается как обычное приложение и работает без интернета.",
+ iosT:"iPhone",ios1:"Открой ссылку в Safari.",ios2:"Нажми «Поделиться» — квадрат со стрелкой вверх. В новых iOS он может прятаться за «•••».",ios3:"Выбери «На экран „Домой“».",ios4:"Нажми «Добавить» — на экране появится курочка.",
+ andT:"Android",and1:"Открой ссылку в Chrome.",and2:"Нажми ⋮ вверху справа.",and3:"Выбери «Добавить ярлык».",and4:"Нажми «Добавить» — на экране появится курочка.",
+ instNote:"Записи хранятся только в этом браузере на этом телефоне, поэтому открывай приложение с иконки."},
 en:{title:"fcknggn — welcome",lang:"RU",alt:"fcknggn logo: a pink chicken in sunglasses inside a white daisy",
  tagline:"Are you losing your mind, or are your hormones driving you crazy? Let's find out.",
  cta:"Open the app",
@@ -271,7 +290,10 @@ en:{title:"fcknggn — welcome",lang:"RU",alt:"fcknggn logo: a pink chicken in s
  specT:"Specification",specS:"function, input, output, rules, refusals, four states",
  planT:"Verification plan",planS:"tests, calculations, counterarguments, approved and rejected",
  declT:"AI use declaration",declS:"which tools, who did what, which data",
- tryH:"Try it",tryP:"Open the link on your phone and add the app to your Home Screen."}
+ tryH:"Try it",tryP:"Open the link on your phone and add the app to your home screen. Then it opens like a normal app and works offline.",
+ iosT:"iPhone",ios1:"Open the link in Safari.",ios2:"Tap Share — the square with an arrow pointing up. In newer iOS it may be hidden behind “•••”.",ios3:"Choose “Add to Home Screen”.",ios4:"Tap “Add” — the hen appears on your screen.",
+ andT:"Android",and1:"Open the link in Chrome.",and2:"Tap ⋮ in the top right corner.",and3:"Choose “Add shortcut” (on some phones “Add to Home screen”).",and4:"Tap “Add” — the hen appears on your screen.",
+ instNote:"Your entries live only in this browser on this phone, so always open the app from its icon."}
 };
 
 /* Assignment documents. Blocks: {h} heading, {p} paragraph, {lead} bold paragraph, {ul:[…]}, {t:[[header…],[row…]…]} table.
