@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fcknggn — добро пожаловать</title>
+<link rel="icon" href="../icons/favicon-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: the brief page of the real app (one 760px column of photo-filled panels in the app's textures),
+   plus a final block with the assignment documents (specification, verification plan, AI declaration) as fold-out panels */
+:root{
+  --ink:#2c3d1a;
+  --moss:#4e6232;
+  --lime:#c3d08a;
+  --pink:#e9a9b7;
+  --pink-deep:#cf7c8c;
+  --cream:#fbf3ee;
+  --font:"Onest","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.55 var(--font);color:var(--ink);background:#c2ce86 url(../img/fur-orig.webp) center/700px repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:760px;margin:0 auto;padding:28px 16px 48px;display:grid;gap:18px}
+.panel{border-radius:28px;padding:30px 28px;position:relative;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(30,45,15,.22);break-inside:avoid}
+@media (max-width:560px){.panel{padding:24px 18px}}
+.lime{background-image:url(../img/lime.webp);background-size:cover}
+.feathers{background-image:url(../img/feathers.webp)}
+.hills{background-image:url(../img/hills.webp);background-position:center 0%}
+.pinkbg{background:var(--pink)}
+.cream{background:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1{font-weight:800;font-size:52px;line-height:1;letter-spacing:-.02em}
+h2{font-weight:800;font-size:26px;line-height:1.15;text-wrap:balance}
+h3{font-weight:800;font-size:17px;line-height:1.25}
+.kicker{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-deep)}
+.stack{display:grid;gap:12px}
+.muted{opacity:.8}
+.topbar{display:flex;justify-content:flex-end}
+.lang{border:0;border-radius:999px;padding:7px 14px;font:700 13px var(--font);letter-spacing:.06em;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 10px rgba(30,45,15,.2)}
+.lang:focus-visible,.cta:focus-visible,summary:focus-visible{outline:3px solid var(--pink-deep);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;background:var(--cream)}
+.hero img{width:180px;height:180px;border-radius:32px;display:block;box-shadow:0 8px 20px rgba(30,45,15,.25)}
+.hero .tag{font-size:24px;line-height:1.25;font-weight:800;color:var(--pink-deep);margin-top:10px;text-wrap:balance}
+.cta{display:inline-block;margin-top:16px;background:var(--pink-deep);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(160,70,90,.3)}
+.hint{font-size:14px;font-weight:600;margin-top:10px;opacity:.85}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.hero img{width:140px;height:140px}h1{font-size:42px}}
+/* problem */
+.lines{display:grid;gap:8px;margin-top:6px}
+.lines div{background:rgba(255,255,255,.82);border-radius:16px;padding:10px 14px;font-weight:600}
+/* main feature */
+.quote{font-weight:800;font-size:30px;line-height:1.15;color:#fff;text-shadow:0 2px 12px rgba(60,30,40,.45);max-width:18ch;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.chip.on{background:var(--moss);color:#fff}
+.whitebox{background:rgba(255,255,255,.9);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:grid;break-inside:avoid}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.card div{padding:14px 16px 16px;display:grid;gap:4px}
+.card p{font-size:15px;line-height:1.45}
+/* calendar legend */
+.marks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:620px){.marks{grid-template-columns:repeat(3,1fr)}}
+.mark{display:grid;gap:6px;justify-items:center;text-align:center;font-weight:700;font-size:14px}
+.mark i{width:100%;aspect-ratio:1/1;border-radius:16px;background-size:cover;background-position:center;display:block;box-shadow:0 3px 10px rgba(30,45,15,.15)}
+.mark i.logo{background:#fff url(../img/logo.png) center/80% no-repeat}
+/* voice */
+.voice{display:grid;gap:10px;justify-items:start}
+.bubble{background:#fff;border-radius:22px 22px 22px 6px;padding:12px 18px;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(30,45,15,.18)}
+.bubble.pink{background:var(--pink);color:#fff}
+.bubble.dark{background:var(--ink);color:#f8cdd7}
+/* slogans */
+.slogans{display:grid;gap:10px}
+.slogans p{font-weight:800;font-size:22px;line-height:1.25;color:#fff;text-wrap:balance}
+/* privacy */
+.ticks{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.ticks li{padding-left:30px;position:relative;font-weight:600}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:url(../img/logo.png) center/cover}
+.foot{text-align:center;display:grid;gap:8px;justify-items:center}
+.foot .url{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pink-deep);overflow-wrap:anywhere}
+.small{font-size:14px}
+/* assignment documents */
+.docs{display:grid;gap:12px}
+details.doc{background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 4px 12px rgba(30,45,15,.15)}
+details.doc>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:14px}
+details.doc>summary::-webkit-details-marker{display:none}
+details.doc>summary img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+details.doc>summary b{display:block;font-size:18px}
+details.doc>summary span{display:block;font-size:14px;opacity:.8}
+details.doc>summary::after{content:"+";margin-left:auto;font-weight:800;font-size:24px;color:var(--pink-deep);flex:none}
+details.doc[open]>summary::after{content:"–"}
+.docbody{padding:0 18px 20px;display:grid;gap:12px;font-size:15px;line-height:1.5}
+.docbody h4{margin:10px 0 0;font-size:16px;font-weight:800;color:var(--moss)}
+.docbody p,.docbody ul{margin:0}
+.docbody ul{padding-left:20px;display:grid;gap:4px}
+.docbody .lead{font-weight:800;font-size:17px;line-height:1.35}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid rgba(44,61,26,.15)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;min-width:480px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid rgba(44,61,26,.12)}
+th{background:var(--lime);font-weight:800}
+tr:last-child td{border-bottom:0}
+/* on phones every table row becomes a small card, each cell labelled with its column name */
+@media (max-width:560px){
+  .tablewrap{overflow:visible;border:0;display:grid;gap:8px}
+  table{min-width:0;display:grid;gap:8px}
+  table tr{display:grid;gap:6px;background:#fff;border:1px solid rgba(44,61,26,.15);border-radius:14px;padding:10px 12px}
+  table tr:first-child{display:none}
+  table td{display:block;border:0;padding:0}
+  table td::before{content:attr(data-label);display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--moss);opacity:.85}
+}
+.todo{background:#fde3ea;border-radius:6px;padding:0 4px;font-weight:700;color:#a3485b}
+@media print{
+  body{background:#c2ce86 url(../img/fur-orig.webp) center/700px repeat}
+  .topbar{display:none}
+  .page{padding:12px 0}
+  .panel{box-shadow:none}
+  details.doc .docbody{display:grid}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar"><button class="lang" id="langBtn" type="button">EN</button></div>
+
+  <section class="panel hero" aria-labelledby="t-name">
+    <img src="../img/badge.webp" alt="">
+    <div>
+      <h1 id="t-name">fcknggn</h1>
+      <p class="tag" data-t="tagline"></p>
+      <a class="cta" href="../" data-t="cta"></a>
+      <p class="hint" data-t="hint"></p>
+    </div>
+  </section>
+
+  <section class="panel lime stack" aria-labelledby="t-know">
+    <p class="kicker" data-t="knowK"></p>
+    <h2 id="t-know" data-t="knowH"></h2>
+    <p data-t="knowP"></p>
+    <div class="lines"><div data-t="l1"></div><div data-t="l2"></div><div data-t="l3"></div></div>
+  </section>
+
+  <section class="panel feathers stack" aria-labelledby="t-main" style="min-height:360px">
+    <p class="kicker" style="color:#fff" data-t="mainK"></p>
+    <h2 id="t-main" class="quote" data-t="mainH"></h2>
+    <div class="whitebox">
+      <p data-t="mainP"></p>
+      <div class="chips"><span class="chip on" data-t="c1"></span><span class="chip on" data-t="c2"></span><span class="chip" data-t="c3"></span><span class="chip on" data-t="c4"></span><span class="chip" data-t="c5"></span></div>
+      <p class="small muted" data-t="mainNote"></p>
+    </div>
+  </section>
+
+  <section class="panel lime stack" aria-labelledby="t-how">
+    <p class="kicker" data-t="howK"></p>
+    <h2 id="t-how" data-t="howH"></h2>
+    <div class="cards">
+      <article class="card"><img src="../img/tears.webp" alt=""><div><h3 data-t="h1"></h3><p data-t="p1"></p></div></article>
+      <article class="card"><img src="../img/hyst.webp" alt=""><div><h3 data-t="h2"></h3><p data-t="p2"></p></div></article>
+      <article class="card"><img src="../img/happy.webp" alt=""><div><h3 data-t="h3"></h3><p data-t="p3"></p></div></article>
+    </div>
+  </section>
+
+  <section class="panel cream stack" aria-labelledby="t-cal">
+    <p class="kicker" data-t="calK"></p>
+    <h2 id="t-cal" data-t="calH"></h2>
+    <div class="marks">
+      <div class="mark"><i style="background-image:url(../img/hen.webp)"></i><span data-t="m1"></span></div>
+      <div class="mark"><i style="background-image:url(../img/egg.webp)"></i><span data-t="m2"></span></div>
+      <div class="mark"><i style="background-image:url(../img/rooster.webp)"></i><span data-t="m3"></span></div>
+      <div class="mark"><i style="background-image:url(../img/fur.webp);background-size:90px"></i><span data-t="m4"></span></div>
+      <div class="mark"><i class="logo"></i><span data-t="m5"></span></div>
+    </div>
+  </section>
+
+  <section class="panel hills stack" aria-labelledby="t-voice" style="min-height:330px">
+    <p class="kicker" style="color:var(--ink)" data-t="voiceK"></p>
+    <h2 id="t-voice" data-t="voiceH"></h2>
+    <div class="voice"><span class="bubble" data-t="v1"></span><span class="bubble pink" data-t="v2"></span><span class="bubble dark" data-t="v3"></span></div>
+  </section>
+
+  <section class="panel pinkbg stack" aria-labelledby="t-slog">
+    <p class="kicker" style="color:#fff" data-t="slogK"></p>
+    <h2 id="t-slog" style="position:absolute;left:-9999px" data-t="slogK"></h2>
+    <div class="slogans"><p data-t="s1"></p><p data-t="s2"></p><p data-t="s3"></p><p data-t="s4"></p></div>
+  </section>
+
+  <section class="panel lime stack" aria-labelledby="t-priv">
+    <p class="kicker" data-t="privK"></p>
+    <h2 id="t-priv" data-t="privH"></h2>
+    <ul class="ticks"><li data-t="pr1"></li><li data-t="pr2"></li><li data-t="pr3"></li><li data-t="pr4"></li></ul>
+  </section>
+
+  <section class="panel feathers stack" aria-labelledby="t-docs" id="docs">
+    <p class="kicker" style="color:#fff;text-shadow:0 1px 6px rgba(60,30,40,.5)" data-t="docsK"></p>
+    <h2 id="t-docs" class="quote" style="font-size:26px;max-width:none" data-t="docsH"></h2>
+    <div class="docs">
+      <details class="doc" id="spec"><summary><img src="../img/state-ok.webp" alt=""><span><b data-t="specT"></b><span data-t="specS"></span></span></summary><div class="docbody" data-doc="spec"></div></details>
+      <details class="doc" id="plan"><summary><img src="../img/state-error.webp" alt=""><span><b data-t="planT"></b><span data-t="planS"></span></span></summary><div class="docbody" data-doc="plan"></div></details>
+      <details class="doc" id="decl"><summary><img src="../img/i-hen.png" alt=""><span><b data-t="declT"></b><span data-t="declS"></span></span></summary><div class="docbody" data-doc="decl"></div></details>
+    </div>
+  </section>
+
+  <section class="panel cream foot" aria-labelledby="t-try">
+    <h2 id="t-try" data-t="tryH"></h2>
+    <a class="url" href="../">akimyanola.github.io/fcknggn-dev</a>
+    <p class="small" data-t="tryP"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+const T={
+ru:{title:"fcknggn — добро пожаловать",lang:"EN",alt:"Логотип fcknggn: розовая курица в очках в белой ромашке",
+ tagline:"Это ты сходишь с ума или гормоны тебя сводят с ума? Давай проверим.",
+ cta:"Открыть приложение",
+ hint:"Записей ещё нет? Нажми в приложении «Показать пример» — появятся четыре выдуманных цикла.",
+ knowK:"знакомо?",knowH:"Иногда ты просто перестаёшь себя узнавать",
+ knowP:"Плачешь от рекламы, хочешь всех убить, а через неделю снова всё прекрасно. И непонятно: с тобой что-то не так или это просто цикл.",
+ l1:"«Почему я сорвалась на него из-за ерунды?»",l2:"«Опять эта тоска на пустом месте»",l3:"«Со мной вообще всё нормально?»",
+ mainK:"главная фишка",mainH:"Твои эмоции не влезают в смайлики. Поэтому ты пишешь их сама.",
+ mainP:"В fcknggn есть основные чувства, а дальше ты добавляешь свои, своими словами. Они становятся кнопками, и ты отмечаешь их в пару касаний.",
+ c1:"хочу всех убить",c2:"реву от рекламы",c3:"чувствую себя богиней",c4:"тревога",c5:"ничего не хочу",
+ mainNote:"Кнопка так и называется: «Добавь, что чувствуешь именно ты».",
+ howK:"как это помогает",howH:"Через пару месяцев ты видишь себя со стороны",
+ h1:"Записываешь как есть",p1:"Месячные, настроение, силы, тревога, чувства и пара слов о дне. Минута в день.",
+ h2:"Видишь, что повторяется",p2:"Приложение раскладывает эмоции по фазам цикла. Если тоска каждый месяц приходит в одни и те же дни, это гормоны, а не ты.",
+ h3:"Знаешь заранее",p3:"Когда наберётся статистика, календарь сам подскажет, в какие дни обычно тяжело. Можно подготовиться и не пугаться себя.",
+ calK:"календарь",calH:"Всё видно с одного взгляда",
+ m1:"месячные",m2:"овуляция",m3:"секс",m4:"эмоции",m5:"прогноз чувств",
+ voiceK:"характер",voiceH:"Говорит как лучшая подруга: нежно и без сюсюканья",
+ v1:"Моя хорошая, привет!",v2:"Как ты сегодня, моя радость?",v3:"сука, опять",
+ slogK:"слоганы",s1:"Это ты сходишь с ума или гормоны? Проверь.",s2:"Сука, опять. Теперь хотя бы понятно почему.",s3:"Твои эмоции не влезают в смайлики. Пиши своими словами.",s4:"Ты не сумасшедшая. У тебя лютеиновая фаза.",
+ privK:"только твоё",privH:"Никто не видит твои записи. Даже мы",
+ pr1:"Все записи хранятся только на твоём телефоне",pr2:"Без регистрации, рекламы и слежки, бесплатно",pr3:"Прогноз примерный: это не контрацепция и не замена врачу",pr4:"Если каждый месяц перед месячными очень тяжело, покажи статистику врачу: это лечится",
+ docsK:"для задания",docsH:"Спецификация, план проверки и декларация об ИИ",
+ specT:"Спецификация",specS:"функция, ввод, результат, правила, отказы, четыре состояния",
+ planT:"План проверки",planS:"проверки, расчёты, контраргументы, принято и отклонено",
+ declT:"Декларация об использовании ИИ",declS:"какие инструменты, кто что сделал, какие данные",
+ tryH:"Попробуй",tryP:"Открой ссылку на телефоне и добавь приложение на экран «Домой»."},
+en:{title:"fcknggn — welcome",lang:"RU",alt:"fcknggn logo: a pink chicken in sunglasses inside a white daisy",
+ tagline:"Are you losing your mind, or are your hormones driving you crazy? Let's find out.",
+ cta:"Open the app",
+ hint:"No entries yet? Tap “Show an example” in the app to see four made-up cycles.",
+ knowK:"sound familiar?",knowH:"Some days you just don't recognise yourself",
+ knowP:"You cry at an ad, you want to murder everyone, and a week later life is great again. And you can't tell whether something is wrong with you or it's just your cycle.",
+ l1:"“Why did I snap at him over nothing?”",l2:"“This sadness again, out of nowhere”",l3:"“Am I even okay?”",
+ mainK:"the big idea",mainH:"Your feelings don't fit into emojis. So you write your own.",
+ mainP:"fcknggn starts with the core feelings, then you add your own, in your own words. They turn into buttons you can tap in a second.",
+ c1:"want to murder everyone",c2:"crying at ads",c3:"feeling like a goddess",c4:"anxiety",c5:"want nothing",
+ mainNote:"The button literally says: “Add what you feel”.",
+ howK:"how it helps",howH:"A couple of months in, you see yourself from the outside",
+ h1:"Log it as it is",p1:"Period, mood, energy, anxiety, feelings and a few words about the day. One minute a day.",
+ h2:"See what repeats",p2:"The app lays your feelings out by cycle phase. If the blues show up on the same days every month, it's hormones, not you.",
+ h3:"Know in advance",p3:"Once there's enough data, the calendar shows which days are usually hard. You can prepare instead of being scared of yourself.",
+ calK:"calendar",calH:"Everything at a glance",
+ m1:"period",m2:"ovulation",m3:"sex",m4:"feelings",m5:"feelings forecast",
+ voiceK:"personality",voiceH:"Talks like your best friend: tender, never syrupy",
+ v1:"Hi, my lovely!",v2:"How are you today, my sweetheart?",v3:"fucking again..",
+ slogK:"taglines",s1:"Is it you, or your hormones? Find out.",s2:"Fucking again. At least now you know why.",s3:"Your feelings don't fit into emojis. Write your own.",s4:"You're not crazy. You're in your luteal phase.",
+ privK:"yours only",privH:"Nobody sees your entries. Not even us",
+ pr1:"Everything stays on your phone",pr2:"No sign-up, no ads, no tracking, free",pr3:"Predictions are estimates: not contraception, not a doctor",pr4:"If the days before your period are really hard every month, show your stats to a doctor: it's treatable",
+ docsK:"for the assignment",docsH:"Specification, verification plan and AI use declaration",
+ specT:"Specification",specS:"function, input, output, rules, refusals, four states",
+ planT:"Verification plan",planS:"tests, calculations, counterarguments, approved and rejected",
+ declT:"AI use declaration",declS:"which tools, who did what, which data",
+ tryH:"Try it",tryP:"Open the link on your phone and add the app to your Home Screen."}
+};
+
+/* Assignment documents. Blocks: {h} heading, {p} paragraph, {lead} bold paragraph, {ul:[…]}, {t:[[header…],[row…]…]} table.
+   Text in [square brackets] is still to be filled in by the author and is highlighted. */
+const D={
+ru:{
+spec:[
+ {lead:"Ты отмечаешь месячные и самочувствие по дням и получаешь прогноз на ближайшие дни: фазу цикла, дату следующих месячных и чувства, которые возвращались в эти дни в твоих прошлых циклах, с пометкой, на чём основан каждый вывод."},
+ {p:"Вариант задания: свободный (приложение на свою тему). Ссылка: akimyanola.github.io/fcknggn-dev, открывается без входа и аккаунта."},
+ {p:"Зачем: мне нужно заранее знать, какие дни будут тяжёлыми, чтобы планировать работу над диссертацией, встречи и разговоры с близкими. Обычные трекеры отправляют такие данные на свои серверы, а здесь всё остаётся на телефоне."},
+ {h:"Ввод"},
+ {p:"Запись за один день через окно «Как ты сегодня, моя радость?». Все поля необязательные."},
+ {t:[["Поле","Значения"],["Дата","любой день, по умолчанию сегодня"],["Месячные","нет, мажущие, слабые, средние, обильные"],["Настроение","1–5, от «очень тяжело» до «светло»"],["Силы","1–5, от «нет сил» до «много»"],["Тревога","1–5, от «нет» до «очень сильная»"],["Что было","отметки в трёх группах: чувства, тело, день; можно добавить свои"],["Секс","защищённый, незащищённый, прерванный"],["Заметка","свободный текст"]]},
+ {h:"Результат"},
+ {p:"Каждый вывод берётся только из твоих записей. Если записей не хватает, приложение говорит это прямо и не додумывает."},
+ {t:[["Вывод","На чём основан","Если данных мало"],["День цикла и фаза","первый день последних месячных и средняя длина цикла","«Отметь первый день месячных, чтобы увидеть цикл»"],["Следующие месячные","начало последних + средняя длина до 6 последних циклов; подпись «прогноз по N твоим циклам»","28 дней с подписью «прогноз пока по умолчанию»"],["Длина месячных","до 6 последних отмеченных месячных","5 дней с пометкой «пока по умолчанию»"],["Задержка","день цикла больше средней длины","не показывается"],["Прогноз чувств","чувство повторилось в этот день цикла (±1 день) минимум в 2 прошлых циклах и в половине циклов с отметками","прогноза нет"],["Эмоции по фазам","все дни с отметками, по фазам","«Для первых выводов нужен хотя бы один полный цикл»"]]},
+ {h:"Переменные и правила"},
+ {ul:["День месячных — слабые выделения или сильнее; мажущие новый цикл не начинают.","Начало цикла — день месячных, перед которым 3 дня месячных не было.","Длина цикла — дней между двумя началами; в среднее идут только циклы от 18 до 60 дней.","Средние — по 6 последним циклам; без данных цикл 28 дней, месячные 5 дней.","Фазы — менструальная, овуляция (за 14 дней до конца цикла ±1), фолликулярная до неё, лютеиновая после.","Тяжёлый день — настроение 1–2, или слёзы, злость, раздражение, тревога, апатия, грусть, тёмные мысли, или такие чувства в прогнозе на 2 ближайших дня.","Язык — русский или английский, все подписи на обоих."]},
+ {h:"Что запускает действие"},
+ {ul:["Открытие приложения — пересчёт фазы, прогноза и картинки дня.","«Как ты сегодня, моя радость?» или день в календаре — окно записи.","«Готово» — запись сохраняется на телефоне, прогноз пересчитывается.","«Отметить месячные» — окно записи на сегодня.","Отметка «тёмные мысли» — заметка о линии поддержки (findahelpline.com) и экстренных номерах.","Без нажатия приложение ничего не сохраняет и никуда не отправляет."]},
+ {h:"От чего приложение отказывается"},
+ {ul:["Не говорит о безопасных днях: овуляция — оценка, не контрацепция.","Не ставит диагнозов и не даёт медицинских советов.","Не даёт прогноз чувств без повторений: один случай — не закономерность.","Не выдаёт число за факт: средние без данных помечены «пока по умолчанию».","Не принимает чужой файл вместо копии: «Не получилось прочитать файл».","Не отправляет ничего само: нет сервера, аккаунтов, аналитики."]},
+ {h:"Четыре состояния"},
+ {t:[["Состояние","Что видит человек","Картинка"],["Пусто","«Пока ничего не отмечено», «Отметь первый день месячных…», плашка с кнопкой «Показать пример»","падающие перья в круге цикла"],["Загрузка","«Восстанавливаю…» при чтении копии (не меньше 0,7 с), «Сохраняю…» при сохранении","крутящаяся курочка"],["Ошибка","«Не сохранилось…», «Не получилось прочитать файл», «Проверь номер…»","зелёная курица на розовом"],["Успех","фаза и прогноз, «Сохранено», «Записи загружены (N)», «Скопировано»","розовая курица в очках"]]},
+ {h:"Приватность"},
+ {ul:["Записи хранятся только в памяти браузера на телефоне.","Единственный внешний запрос — шрифт Onest с Google Fonts.","Сообщение любимому открывается в WhatsApp или СМС и уходит только после нажатия.","В коде нет паролей, токенов и ключей.","Для показа и проверки — только выдуманные записи."]},
+ {h:"Дополнительные части"},
+ {t:[["Часть","Как связана с функцией"],["«Любимый» (WhatsApp или СМС)","продолжение прогноза: в тяжёлый день или за 2 дня до него предлагает предупредить близкого; сообщение только по нажатию"],["«Для врача»","те же записи текстом, нового вывода нет"],["«Резервная копия»","защищает данные, на которых строится прогноз"],["«Показать пример»","выдуманные записи в отдельном хранилище, чтобы проверяющий увидел приложение с данными"]]}
+],
+plan:[
+ {lead:"Приложению можно доверять, если каждое его утверждение проверено. Все проверки — на выдуманных записях."},
+ {h:"Что проверяем"},
+ {t:[["Утверждение приложения","Как проверяем"],["День цикла, фаза и дата месячных верны","ручной расчёт и сравнение с экраном"],["Прогноз честно говорит, на скольких циклах основан","случаи с 0, 1 и 3 циклами"],["Прогноз чувств только после повторений","1 цикл против 2 циклов"],["Четыре состояния видны и понятны","обычный, крайний случай и намеренная ошибка"],["Записи не покидают телефон","просмотр кода и внешних адресов"],["Пример не трогает настоящие записи","хранилище до, во время и после примера"]]},
+ {h:"Четыре состояния — 12 проверок"},
+ {p:"Проведены 26 ноября 2026 в браузере (провёл Claude по моей просьбе). Все 12 пройдены."},
+ {t:[["Состояние","Случай","Действие","Ожидание","Итог"],["Пусто","обычный","первое открытие, записей нет","перья в круге, плашка «Записей пока нет»","пройдено"],["Пусто","крайний","только заметка, без месячных","«Отметь первый день месячных…», прогноза нет","пройдено"],["Пусто","ошибка","испорченные данные в памяти","открывается пустым, не ломается","пройдено"],["Загрузка","обычный","копия с 8 записями","курочка, потом «Записи загружены (8)»","пройдено"],["Загрузка","крайний","копия за 3 года, 1100 записей","курочка, потом «…(1100)»","пройдено"],["Загрузка","ошибка","текстовый файл вместо копии","курочка, потом ошибка","пройдено"],["Ошибка","обычный","файл не читается","ошибка + зелёная курица, записи не меняются","пройдено"],["Ошибка","крайний","JSON без дат","та же ошибка, ничего не загружено","пройдено"],["Ошибка","намеренная","номер любимого «12»","«Проверь номер…» + зелёная курица","пройдено"],["Успех","обычный","сохранить настроение","«Сохранено» + курица в очках","пройдено"],["Успех","крайний","«Показать пример»: 4 цикла","день 24, «прогноз по 4 твоим циклам», «Скоро тяжёлые дни»","пройдено"],["Успех","намеренная","изменить запись в примере и убрать его","настоящие записи и номер без изменений","пройдено"]]},
+ {h:"Прогноз — ручной расчёт"},
+ {p:"Сегодня в примерах 26 ноября, последние месячные начались 16 ноября. 7 из 8 совпали сразу; ошибка в восьмом найдена и исправлена."},
+ {t:[["Случай","Ручной расчёт","Приложение","Итог"],["3 цикла по 28 дней","16.11 + 28 = 14 декабря, день 11","14 декабря, день 11, «по 3 твоим циклам»","совпало"],["Одни месячные","данных нет, 28 по умолчанию","14 декабря, «прогноз пока по умолчанию»","совпало"],["Циклы 25, 35, 30","среднее 30 → 16 декабря","16 декабря, средний цикл 30","совпало"],["Циклы 61 и 28","61 не считается, остаётся 28","14 декабря, «по 1 твоему циклу»","совпало"],["Месячные начались сегодня","день 1, следующие через 28 дней","день 1, 24 декабря","совпало"],["Грусть в 1 прошлом цикле","предупреждения нет","предупреждения нет","совпало"],["Грусть в 2 прошлых циклах","«Скоро тяжёлые дни»","«Скоро тяжёлые дни»","совпало"],["Радость в 3 прошлых циклах","предупреждения нет","было предупреждение; после исправления нет","ошибка исправлена"]]},
+ {h:"Приватность"},
+ {t:[["Куда обращается приложение","Когда","Что уходит"],["Google Fonts","при первом открытии","обычный запрос с IP-адресом, записей нет"],["WhatsApp или СМС","только по нажатию в «Любимом»","текст сообщения; отправку подтверждаешь сама"],["GitHub Pages","открытие и обновление","только запрос страницы и картинок"]]},
+ {h:"Контраргумент"},
+ {p:"По моей просьбе Claude перечислил, что противоречит правилам прогноза, а не только подтверждает их."},
+ {t:[["Возражение","Ответ","Статус"],["Овуляция «за 14 дней до конца» — среднее, на деле сдвигается","фазы названы примерными; не контрацепция и не врач","закрыто"],["Дата без данных выглядит как факт","подпись «прогноз по N циклам» или «по умолчанию»","закрыто"],["Настроение зависит не только от цикла","приложение говорит «возвращались в эти дни», а не «из-за цикла»","закрыто"],["Два совпадения могут быть случайностью","порог 2 цикла и половина циклов с отметками","[решить: 2 или 3]"],["При неровных циклах одна дата обманывает","сейчас одна дата","[решить: показывать диапазон]"]]},
+ {p:"Второе мнение ChatGPT: [вписать возражения и решения]"},
+ {h:"Журнал: принято и отклонено"},
+ {t:[["Предложение","Кто","Решение"],["Убрать «Любимого» ради одной функции","Claude","отклонено: это продолжение прогноза, сообщение только по нажатию"],["Писать, на скольких циклах основан прогноз","Claude","принято"],["«Показать пример» в отдельном хранилище","Claude","принято: иначе проверяющий видит пустое приложение"],["Пример строится заново при каждом открытии","найдено при проверке","принято: иначе пример пустел или устаревал"],["Свои картинки для четырёх состояний","я","принято"],["Крутящаяся курочка для загрузки","я","принято"],["Загрузка видна не меньше 0,7 с","Claude","принято: иначе её не успеть увидеть"],["«Скоро тяжёлые дни» из-за повторяющейся радости","найдено при проверке","исправлено"],["Неверное описание «Отметить месячные» в спецификации","найдено при проверке","исправлено"],["Перенести изменения в моё настоящее приложение","Claude","отклонено: черновик сделан для задания"]]}
+],
+decl:[
+ {lead:"Приложение сделано с помощью ИИ: код писал Claude по моим запросам, а идея, дизайн, картинки и все решения о том, что входит в приложение, — мои."},
+ {h:"Инструменты"},
+ {t:[["Инструмент","План","Для чего"],["Claude, чат","[вписать]","первая версия приложения [вписать дату]"],["Claude Code в приложении Claude (Claude Opus 5.5)","[вписать]","26–28 ноября 2026: перевод задания, черновики документов, изменения кода, проверки в браузере"],["ChatGPT","бесплатный","второе мнение и контраргумент [вписать после проверки]"],["[вписать: чем сделаны картинки]","[вписать]","куры, перья, фотофактуры приложения"]]},
+ {p:"Само приложение ИИ не использует: все расчёты — по простым правилам из спецификации."},
+ {h:"Кто что сделал"},
+ {t:[["Часть работы","Я","ИИ (Claude)"],["Идея и потребность","придумала приложение для себя","—"],["Дизайн, картинки, тексты","всё, включая картинки состояний","вставил и уменьшил картинки, анимация из моей курочки"],["Код","запросы, приняла или отклонила изменения","написал код"],["Спецификация","выбрала функцию, оставила «Любимого», правки","черновик по коду"],["План проверки","решения в журнале, проверка на телефоне, вопрос ChatGPT","12 проверок состояний и 8 расчётов, нашёл и исправил ошибку"],["Декларация","проверила и подписала","черновик"]]},
+ {h:"Как проверялся результат"},
+ {ul:["Прогноз сверен с ручным расчётом в 8 случаях; одна ошибка найдена и исправлена.","Четыре состояния — на обычном, крайнем случае и намеренной ошибке.","У ИИ спрашивались и контраргументы; второе мнение — ChatGPT.","Отклонённые предложения записаны в журнал.","Каждое изменение — отдельная версия в репозитории github.com/akimyanola/fcknggn-dev."]},
+ {h:"Какие данные попали в ИИ"},
+ {ul:["Мои настоящие записи о цикле и настроении в ИИ не попадали.","ИИ видел код, текст задания, мои картинки и скриншоты приложения.","Все проверки — на выдуманных записях.","Паролей, токенов и ключей нет ни в коде, ни в приложении; вход в GitHub я выполнила сама."]},
+ {h:"Ответственность"},
+ {p:"Я проверила всё, что сделал ИИ, и отвечаю за приложение и документы как за свою работу. Прогноз примерный, не заменяет врача и не подходит для контрацепции."},
+ {p:"[вписать имя и фамилию] · [вписать дату сдачи]"}
+]
+},
+en:{
+spec:[
+ {lead:"You log your period and how you feel each day, and get a forecast for the coming days: your cycle phase, the date of your next period and the feelings that came back on these days in your past cycles, with a note on what each conclusion is based on."},
+ {p:"Assignment option: free option (an app on a topic of my choice). Link: akimyanola.github.io/fcknggn-dev, opens without sign-in or account."},
+ {p:"Why: I need to know ahead which days will be hard, so I can plan thesis work, meetings and talks with people close to me. Usual trackers send this data to their servers; here everything stays on the phone."},
+ {h:"Input"},
+ {p:"One entry per day through the “How are you today, my sweetheart?” sheet. Every field is optional."},
+ {t:[["Field","Values"],["Date","any day, today by default"],["Period","none, spotting, light, medium, heavy"],["Mood","1–5, from “very hard” to “bright”"],["Energy","1–5, from “drained” to “high”"],["Anxiety","1–5, from “none” to “very strong”"],["What happened","tags in three groups: feelings, body, day; you can add your own"],["Sex","protected, unprotected, withdrawal"],["Note","free text"]]},
+ {h:"Output"},
+ {p:"Every conclusion comes only from your own entries. When there are not enough entries, the app says so instead of guessing."},
+ {t:[["Conclusion","Based on","With too little data"],["Cycle day and phase","first day of the last period and the average cycle length","“Mark the first day of your period to see your cycle”"],["Next period","start of the last period + average length of up to 6 recent cycles; caption “forecast based on N cycles”","28 days, captioned “default forecast for now”"],["Period length","up to 6 recent periods","5 days, marked “default for now”"],["Late","cycle day beyond the average length","not shown"],["Feelings forecast","the feeling came back on this cycle day (±1) in at least 2 past cycles and in half of the cycles with tags","no forecast"],["Feelings by phase","all tagged days, grouped by phase","“At least one full cycle is needed for first patterns”"]]},
+ {h:"Variables and rules"},
+ {ul:["Period day — light flow or heavier; spotting does not start a cycle.","Cycle start — a period day with no period on the 3 days before.","Cycle length — days between two starts; only cycles of 18–60 days count.","Averages — over the 6 most recent cycles; without data: cycle 28 days, period 5 days.","Phases — menstrual, ovulation (14 days before the cycle ends ±1), follicular before it, luteal after.","Hard day — mood 1–2, or tears, anger, irritation, anxiety, apathy, sadness, dark thoughts, or such feelings in the forecast for the next 2 days.","Language — Russian or English; every caption exists in both."]},
+ {h:"What triggers an action"},
+ {ul:["Opening the app — phase, forecast and picture of the day are recalculated.","“How are you today?” or a calendar day — opens the entry sheet.","“Done” — the entry is saved on the phone and the forecast recalculated.","“Log period” — opens today's entry sheet.","Tagging “dark thoughts” — a note about support lines (findahelpline.com) and emergency numbers.","Nothing is saved or sent without a tap."]},
+ {h:"What the app refuses to do"},
+ {ul:["It never talks about safe days: ovulation is an estimate, not contraception.","No diagnoses, no medical advice.","No feelings forecast without repetition: one case is not a pattern.","No number passed off as a fact: averages without data are marked “default for now”.","No foreign file accepted as a backup: “Couldn't read that file”.","Nothing is sent on its own: no server, no accounts, no analytics."]},
+ {h:"Four states"},
+ {t:[["State","What you see","Picture"],["Empty","“Nothing logged yet”, “Mark the first day of your period…”, a card with “Show an example”","falling feathers in the cycle ring"],["Loading","“Restoring…” while a backup is read (at least 0.7 s), “Saving…” while saving","a spinning hen"],["Error","“Didn't save…”, “Couldn't read that file”, “Check the number…”","a green hen on pink"],["Success","phase and forecast, “Saved”, “Entries restored (N)”, “Copied”","a pink hen in sunglasses"]]},
+ {h:"Privacy"},
+ {ul:["Entries live only in the browser storage on the phone.","The only outside request is the Onest font from Google Fonts.","The message to your partner opens in WhatsApp or SMS and goes only after you tap send.","No passwords, tokens or keys in the code.","Only made-up entries are used for demos and tests."]},
+ {h:"Extra parts"},
+ {t:[["Part","How it relates to the function"],["“Your love” (WhatsApp or SMS)","follows from the forecast: on a hard day or 2 days before, offers to warn your partner; sent only on tap"],["“For the doctor”","the same entries as text, no new conclusion"],["“Backup”","protects the data the forecast is built on"],["“Show an example”","made-up entries in separate storage, so a reviewer sees the app with data"]]}
+],
+plan:[
+ {lead:"The app can be trusted if each of its claims has been checked. All tests use made-up entries."},
+ {h:"What we check"},
+ {t:[["Claim","How it is checked"],["Cycle day, phase and period date are right","manual calculation compared with the screen"],["The forecast says how many cycles it is based on","cases with 0, 1 and 3 cycles"],["Feelings forecast only after repetition","1 cycle vs 2 cycles"],["All four states are visible and clear","normal case, extreme case, deliberate error"],["Entries never leave the phone","reading the code and every outside address"],["The example never touches real entries","storage before, during and after the example"]]},
+ {h:"Four states — 12 tests"},
+ {p:"Run on 26 November 2026 in a browser (by Claude, at my request). All 12 passed."},
+ {t:[["State","Case","Action","Expected","Result"],["Empty","normal","first open, no entries","feathers in the ring, “No entries yet” card","passed"],["Empty","extreme","a note only, no period","“Mark the first day…”, no forecast","passed"],["Empty","error","corrupted data in storage","opens empty, does not break","passed"],["Loading","normal","backup with 8 entries","hen, then “Entries restored (8)”","passed"],["Loading","extreme","3-year backup, 1100 entries","hen, then “…(1100)”","passed"],["Loading","error","a text file instead of a backup","hen, then the error","passed"],["Error","normal","an unreadable file","error + green hen, entries unchanged","passed"],["Error","extreme","valid JSON without dates","same error, nothing loaded","passed"],["Error","deliberate","partner number “12”","“Check the number…” + green hen","passed"],["Success","normal","save today's mood","“Saved” + hen in sunglasses","passed"],["Success","extreme","“Show an example”: 4 cycles","day 24, “forecast based on 4 cycles”, “Hard days soon”","passed"],["Success","deliberate","edit an example entry, then remove the example","real entries and number unchanged","passed"]]},
+ {h:"Forecast — manual calculation"},
+ {p:"In these cases today is 26 November and the last period started on 16 November. 7 of 8 matched at once; the error in the eighth was found and fixed."},
+ {t:[["Case","By hand","App","Result"],["3 cycles of 28 days","16 Nov + 28 = 14 Dec, day 11","14 Dec, day 11, “based on 3 cycles”","match"],["One period only","no data, 28 by default","14 Dec, “default forecast for now”","match"],["Cycles 25, 35, 30","average 30 → 16 Dec","16 Dec, average cycle 30","match"],["Cycles 61 and 28","61 is excluded, 28 remains","14 Dec, “based on 1 cycle”","match"],["Period started today","day 1, next in 28 days","day 1, 24 Dec","match"],["Sadness in 1 past cycle","no warning","no warning","match"],["Sadness in 2 past cycles","“Hard days soon”","“Hard days soon”","match"],["Joy in 3 past cycles","no warning","warning shown; none after the fix","error fixed"]]},
+ {h:"Privacy"},
+ {t:[["Where the app connects","When","What is sent"],["Google Fonts","first open","an ordinary request with the IP address, no entries"],["WhatsApp or SMS","only on tap in “Your love”","the message text; you confirm sending yourself"],["GitHub Pages","open and update","only the page and images"]]},
+ {h:"Counterargument"},
+ {p:"At my request Claude listed what contradicts the forecast rules, not only what supports them."},
+ {t:[["Objection","Answer","Status"],["Ovulation “14 days before the end” is an average; in reality it shifts","phases are called estimates; not contraception, not a doctor","closed"],["A date without data looks like a fact","caption “forecast based on N cycles” or “default”","closed"],["Mood depends on more than the cycle","the app says “came back on these days”, not “because of the cycle”","closed"],["Two matches may be a coincidence","threshold of 2 cycles and half of tagged cycles","[decide: 2 or 3]"],["With irregular cycles one date misleads","one date shown now","[decide: show a date range]"]]},
+ {p:"Second opinion from ChatGPT: [to be filled in: objections and decisions]"},
+ {h:"Log: approved and rejected"},
+ {t:[["Proposal","By","Decision"],["Remove “Your love” to keep one function","Claude","rejected: it follows from the forecast, message only on tap"],["Show how many cycles the forecast is based on","Claude","approved"],["“Show an example” in separate storage","Claude","approved: otherwise a reviewer sees an empty app"],["Rebuild the example on every open","found in testing","approved: otherwise the example went empty or stale"],["My own pictures for the four states","me","approved"],["A spinning hen for loading","me","approved"],["Keep loading visible for at least 0.7 s","Claude","approved: otherwise it cannot be seen"],["“Hard days soon” triggered by recurring joy","found in testing","fixed"],["Wrong description of “Log period” in the specification","found in testing","fixed"],["Copy the changes into my real app","Claude","rejected: this copy is made for the assignment"]]}
+],
+decl:[
+ {lead:"The app was made with AI: Claude wrote the code at my request, while the idea, the design, the pictures and every decision about what goes into the app are mine."},
+ {h:"Tools"},
+ {t:[["Tool","Plan","Used for"],["Claude, chat","[to fill in]","the first version of the app [to fill in: date]"],["Claude Code in the Claude app (Claude Opus 5.5)","[to fill in]","26–28 November 2026: translating the brief, drafts of the documents, code changes, tests in a browser"],["ChatGPT","free","second opinion and counterargument [to fill in after asking]"],["[to fill in: tool used for the pictures]","[to fill in]","the hens, feathers and photo textures"]]},
+ {p:"The app itself uses no AI: every calculation follows the simple rules in the specification."},
+ {h:"Who did what"},
+ {t:[["Part of the work","Me","AI (Claude)"],["Idea and need","invented the app for myself","—"],["Design, pictures, copy","all of it, including the state pictures","placed and resized the pictures, animated my hen"],["Code","requests, approved or rejected changes","wrote the code"],["Specification","chose the function, kept “Your love”, edits","draft from the code"],["Verification plan","decisions in the log, phone check, asking ChatGPT","12 state tests and 8 calculations, found and fixed an error"],["Declaration","checked and signed","draft"]]},
+ {h:"How the result was checked"},
+ {ul:["The forecast was compared with manual calculation in 8 cases; one error was found and fixed.","Four states on a normal case, an extreme case and a deliberate error.","The AI was asked for counterarguments, not only confirmation; ChatGPT gave a second opinion.","Rejected proposals are recorded in the log.","Each change is a separate version in github.com/akimyanola/fcknggn-dev."]},
+ {h:"Which data reached the AI"},
+ {ul:["None of my real cycle or mood entries reached the AI.","The AI saw the code, the assignment text, my pictures and screenshots of the app.","All tests used made-up entries.","No passwords, tokens or keys in the code or the app; I signed in to GitHub myself."]},
+ {h:"Responsibility"},
+ {p:"I checked everything the AI did and take responsibility for the app and its documents as my own work. The forecast is an estimate; it does not replace a doctor and is not contraception."},
+ {p:"[to fill in: name] · [to fill in: submission date]"}
+]
+}
+};
+
+let lang=location.hash.indexOf("en")>-1?"en":"ru";
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)fill(e,txt);return e;}
+/* puts text into a node, highlighting [to be filled] parts */
+function fill(node,txt){
+  String(txt).split(/(\[[^\]]+\])/).forEach(part=>{
+    if(!part)return;
+    if(part[0]==="["){const s=document.createElement("span");s.className="todo";s.textContent=part;node.appendChild(s);}
+    else node.appendChild(document.createTextNode(part));
+  });
+}
+function renderDoc(box,blocks){
+  box.innerHTML="";
+  blocks.forEach(b=>{
+    if(b.h)box.appendChild(el("h4",null,b.h));
+    else if(b.lead)box.appendChild(el("p","lead",b.lead));
+    else if(b.p)box.appendChild(el("p",null,b.p));
+    else if(b.ul){const u=el("ul");b.ul.forEach(x=>u.appendChild(el("li",null,x)));box.appendChild(u);}
+    else if(b.t){const w=el("div","tablewrap"),tb=el("table");
+      b.t.forEach((row,i)=>{const tr=el("tr");row.forEach((c,j)=>{const cell=el(i?"td":"th",null,c);if(i)cell.dataset.label=b.t[0][j];tr.appendChild(cell);});tb.appendChild(tr);});
+      w.appendChild(tb);box.appendChild(w);}
+  });
+}
+function render(){
+  const s=T[lang];document.documentElement.lang=lang;document.title=s.title;
+  document.querySelectorAll("[data-t]").forEach(n=>{n.textContent=s[n.dataset.t];});
+  document.querySelector(".hero img").alt=s.alt;
+  document.querySelectorAll("[data-doc]").forEach(n=>renderDoc(n,D[lang][n.dataset.doc]));
+  const b=document.getElementById("langBtn");b.textContent=s.lang;b.setAttribute("aria-label",lang==="ru"?"Switch to English":"Переключить на русский");
+  /* the app reads its language from the same storage, so it opens in the language chosen here */
+  try{localStorage.setItem("fcknggn-dev-lang",lang);}catch(e){}
+}
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ru"?"en":"ru";try{history.replaceState(null,"",lang==="en"?"#en":"#ru");}catch(e){}render();});
+window.addEventListener("hashchange",()=>{if(/^#(en|ru)$/.test(location.hash)){lang=location.hash==="#en"?"en":"ru";render();}});
+render();
+/* a link to #spec, #plan or #decl opens that document */
+const target=location.hash.replace(/^#(en|ru)?-?/,"");
+if(["spec","plan","decl"].includes(target)){const d=document.getElementById(target);d.open=true;d.scrollIntoView();}
+})();
+</script>
+</body>
+</html>
