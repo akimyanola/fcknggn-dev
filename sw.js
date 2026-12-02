@@ -1,5 +1,5 @@
 // Offline cache for fcknggn. Bump VERSION when files change.
-const VERSION="fcknggn-dev-v14";
+const VERSION="fcknggn-dev-v15";
 const ASSETS=["./", "index.html","fonts/onest.css","fonts/onest-cyrillic.woff2","fonts/onest-latin-ext.woff2","fonts/onest-latin.woff2","img/sex.gif","img/ovulation.gif","img/rooster.webp","img/egg.webp", "privacy.html", "manifest.webmanifest", "img/apathy.webp", "img/daisy.webp", "img/feathers.webp", "img/fur-orig.webp", "img/fur.webp", "img/happy.webp", "img/hen-poster.jpg", "img/hen.webp", "img/hills.webp", "img/state-empty.webp", "img/state-ok.webp", "img/state-error.webp", "img/hyst.webp", "img/i-daisy.png", "img/i-hen.png", "img/joy.webp", "img/lime.webp", "img/logo.png", "img/sad.webp", "img/tears.webp", "img/tired.webp", "img/vamp.webp", "icons/apple-touch-icon-v3.png", "icons/favicon-v3.png", "icons/icon-192-v3.png", "icons/icon-512-v3.png", "icons/icon-maskable-512-v3.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("fcknggn-dev-")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
