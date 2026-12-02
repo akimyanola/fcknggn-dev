@@ -1026,6 +1026,8 @@ if(demo){entries=demoEntries();saveLocal();} /* rebuilt on every open so the exa
 applyStatic();
 show(location.hash.slice(1)||"today");
 renderAll();initStore();
+/* welcome page "See an example" button opens index.html?example */
+if(/[?&]example\b/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}if(!demo)setDemo(true);}
 })();
 </script>
 </body>
