@@ -1026,8 +1026,10 @@ if(demo){entries=demoEntries();saveLocal();} /* rebuilt on every open so the exa
 applyStatic();
 show(location.hash.slice(1)||"today");
 renderAll();initStore();
-/* welcome page "See an example" button opens index.html?example */
-if(/[?&]example\b/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}if(!demo)setDemo(true);}
+/* welcome page buttons: "See an example" opens index.html?example, "Open the app" opens index.html?clean (example off, real entries back) */
+const wantEx=/[?&]example\b/.test(location.search),wantClean=/[?&]clean\b/.test(location.search);
+if(wantEx||wantClean){try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}
+  if(wantEx&&!demo)setDemo(true);else if(wantClean&&demo)setDemo(false);}
 })();
 </script>
 </body>
