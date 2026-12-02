@@ -89,6 +89,7 @@ h3{font-weight:800;font-size:17px;line-height:1.25}
 @media (max-width:560px){.install{grid-template-columns:1fr}}
 .foot .url{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--pink-deep);overflow-wrap:anywhere}
 .small{font-size:14px}
+.doclink{font-weight:800;color:var(--pink-deep);overflow-wrap:anywhere}
 /* assignment documents */
 .docs{display:grid;gap:12px}
 details.doc{background:rgba(255,255,255,.92);border-radius:22px;box-shadow:0 4px 12px rgba(30,45,15,.15)}
@@ -380,6 +381,8 @@ audit:[
 ],
 test:[
  {lead:"Тест с другим человеком: он впервые видит приложение, я даю задания и молчу."},
+ {p:"Тест можно пройти самостоятельно по ссылке: пять заданий с таймером, ответы человек сам отправляет мне в WhatsApp."},
+ {a:["akimyanola.github.io/fcknggn-dev/test/","../test/#ru"]},
  {p:"Кто: [вписать: имя или «подруга, 30 лет»] · когда: [вписать дату] · телефон: [вписать: iPhone или Android]"},
  {t:[["Задание", "Справилась?", "Время", "Где запнулась, что сказала"], ["1. Открой ссылку и посмотри, как приложение выглядит через несколько месяцев", "[вписать]", "[вписать]", "[вписать]"], ["2. Отметь, что у тебя сегодня начались месячные и хорошее настроение", "[вписать]", "[вписать]", "[вписать]"], ["3. Скажи, когда, по мнению приложения, начнутся следующие месячные и насколько оно уверено", "[вписать]", "[вписать]", "[вписать]"], ["4. Найди в календаре день, когда раньше было тяжело, и скажи, что ты тогда чувствовала", "[вписать]", "[вписать]", "[вписать]"], ["5. Поставь приложение на экран телефона по инструкции с велком-страницы", "[вписать]", "[вписать]", "[вписать]"]]},
  {h:"Найденная ошибка и исправление"},
@@ -479,6 +482,8 @@ audit:[
 ],
 test:[
  {lead:"Test with another person: she sees the app for the first time; I give the tasks and stay silent."},
+ {p:"The test can be taken on one’s own at this link: five tasks with a timer; the tester sends me the answers herself in WhatsApp."},
+ {a:["akimyanola.github.io/fcknggn-dev/test/","../test/#en"]},
  {p:"Who: [to fill in] · when: [to fill in] · phone: [to fill in: iPhone or Android]"},
  {t:[["Task", "Done?", "Time", "Where she got stuck, what she said"], ["1. Open the link and see how the app looks after a few months", "[to fill in]", "[to fill in]", "[to fill in]"], ["2. Log that your period started today and that your mood is good", "[to fill in]", "[to fill in]", "[to fill in]"], ["3. Say when the app expects the next period and how sure it is", "[to fill in]", "[to fill in]", "[to fill in]"], ["4. Find a day in the calendar when it used to be hard and say what you felt then", "[to fill in]", "[to fill in]", "[to fill in]"], ["5. Add the app to the phone’s home screen using the steps on the welcome page", "[to fill in]", "[to fill in]", "[to fill in]"]]},
  {h:"Failure found and fixed"},
@@ -523,6 +528,7 @@ function renderDoc(box,blocks){
     if(b.h)box.appendChild(el("h4",null,b.h));
     else if(b.lead)box.appendChild(el("p","lead",b.lead));
     else if(b.p)box.appendChild(el("p",null,b.p));
+    else if(b.a){const q=el("p");const l=el("a","doclink",b.a[0]);l.href=b.a[1];l.target="_blank";l.rel="noopener";q.appendChild(l);box.appendChild(q);}
     else if(b.ul){const u=el("ul");b.ul.forEach(x=>u.appendChild(el("li",null,x)));box.appendChild(u);}
     else if(b.t){const w=el("div","tablewrap"),tb=el("table");
       b.t.forEach((row,i)=>{const tr=el("tr");row.forEach((c,j)=>{const cell=el(i?"td":"th",null,c);if(i)cell.dataset.label=b.t[0][j];tr.appendChild(cell);});tb.appendChild(tr);});

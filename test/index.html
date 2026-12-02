@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fcknggn — тест</title>
+<link rel="icon" href="../icons/favicon-v3.png">
+<link href="../fonts/onest.css" rel="stylesheet">
+<style>
+/* Usability test for friends: five tasks with a timer, answers kept only in this browser,
+   sent to Olga by the tester herself (share sheet, WhatsApp or copy). Nothing is collected by the site. */
+:root{
+  --ink:#2c3d1a;--moss:#4e6232;--lime:#c3d08a;--pink:#e9a9b7;--pink-deep:#cf7c8c;--cream:#fbf3ee;
+  --font:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.5 var(--font);color:var(--ink);background:#c2ce86 url(../img/fur-orig.webp) center/700px repeat}
+.page{max-width:680px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:16px}
+.panel{border-radius:26px;padding:24px 22px;background:var(--cream);box-shadow:0 10px 30px rgba(30,45,15,.22);display:grid;gap:12px}
+.feathers{background:url(../img/feathers.webp) center/cover}
+h1,h2,h3,p{margin:0}
+h1{font-weight:800;font-size:34px;line-height:1.05;letter-spacing:-.01em}
+h2{font-weight:800;font-size:22px;line-height:1.2}
+.kicker{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-deep)}
+.topbar{display:flex;justify-content:flex-end}
+.lang{border:0;border-radius:999px;padding:7px 14px;font:700 13px var(--font);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 10px rgba(30,45,15,.2)}
+.hero{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.hero img{width:96px;height:96px;border-radius:22px;display:block}
+.note{background:#fff;border-radius:16px;padding:12px 14px;font-size:15px;font-weight:600}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input[type=text],textarea,select{font:16px var(--font);color:var(--ink);border:2px solid #e3dccf;border-radius:14px;padding:10px 12px;background:#fff;width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink-deep)}
+.task{background:#fff;border-radius:20px;padding:16px;display:grid;gap:10px;box-shadow:0 4px 14px rgba(30,45,15,.12)}
+.task h3{font-size:18px;font-weight:800;line-height:1.3}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pink-deep);color:#fff;font-size:14px;font-weight:800;margin-right:6px;vertical-align:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:800 15px var(--font);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.go{background:var(--pink-deep);color:#fff}
+.btn.soft{background:#efe8dc;color:var(--ink)}
+.btn.moss{background:var(--moss);color:#fff}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--pink-deep);outline-offset:2px}
+.time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--moss)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid #e3dccf;background:#fff;border-radius:999px;padding:7px 12px;font:700 14px var(--font);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale .chip{padding:10px 0;font-size:16px}
+.done{font-size:14px;font-weight:700;color:var(--moss)}
+.status{font-weight:700;font-size:15px;min-height:1.4em;color:var(--moss)}
+.small{font-size:14px;opacity:.85}
+@media (max-width:420px){h1{font-size:28px}.hero{grid-template-columns:72px 1fr}.hero img{width:72px;height:72px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar"><button class="lang" id="langBtn" type="button">EN</button></div>
+
+  <section class="panel">
+    <div class="hero">
+      <img src="../img/badge-v2.webp" alt="">
+      <div><p class="kicker" data-t="kicker"></p><h1 data-t="h1"></h1></div>
+    </div>
+    <p data-t="intro"></p>
+    <p class="note" data-t="rule"></p>
+    <label><span data-t="nameL"></span><input type="text" id="name" autocomplete="off"></label>
+    <label><span data-t="phoneL"></span>
+      <select id="phone"><option value=""></option><option value="iPhone">iPhone</option><option value="Android">Android</option></select>
+    </label>
+  </section>
+
+  <section class="panel feathers" aria-labelledby="t-tasks">
+    <h2 id="t-tasks" style="color:#fff;text-shadow:0 2px 10px rgba(60,30,40,.45)" data-t="tasksH"></h2>
+    <div id="tasks" style="display:grid;gap:12px"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-end">
+    <h2 id="t-end" data-t="endH"></h2>
+    <div><p style="font-weight:700;font-size:15px;margin-bottom:6px" data-t="easyL"></p><div class="scale" id="easy"></div><p class="small" style="margin-top:6px" data-t="easyHint"></p></div>
+    <label><span data-t="likeL"></span><textarea id="like"></textarea></label>
+    <label><span data-t="hardL"></span><textarea id="hard"></textarea></label>
+    <div class="row">
+      <button class="btn go" id="send" type="button" data-t="send"></button>
+      <a class="btn moss" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+      <button class="btn soft" id="copy" type="button" data-t="copy"></button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="small" data-t="privacy"></p>
+  </section>
+</main>
+<script>
+const T={
+ru:{title:"fcknggn — тест",lang:"EN",kicker:"тест приложения",h1:"Помоги мне проверить fcknggn",
+ intro:"Привет! Это приложение-дневник цикла и настроения, я делаю его для учёбы. Тест займёт 5–7 минут. Открой эту страницу на телефоне и выполни пять заданий по порядку.",
+ rule:"Не ищи подсказок и не спрашивай меня. Если что-то непонятно — это не ты ошибаешься, а приложение, и именно это я ищу. Перед заданием нажми «Начать», после — «Готово».",
+ nameL:"Как тебя подписать (можно не писать)",phoneL:"Какой у тебя телефон",
+ tasksH:"Пять заданий",open:"Открыть",start:"Начать",stop:"Готово",again:"Заново",
+ res:["получилось","не до конца","не получилось"],comL:"Где запнулась, что было непонятно?",
+ tasks:[
+  ["Открой страницу приложения и посмотри, как приложение выглядит через несколько месяцев использования.","../welcome/#ru"],
+  ["Отметь, что сегодня у тебя начались месячные, и своё настроение.","../"],
+  ["Скажи, когда, по мнению приложения, начнутся следующие месячные и насколько оно в этом уверено. Ответ напиши в поле ниже.","../"],
+  ["Найди в календаре день, когда раньше было тяжело, и напиши, какие чувства там отмечены.","../"],
+  ["Поставь приложение на экран телефона по инструкции внизу страницы приложения.","../welcome/#ru"]],
+ endH:"Напоследок",easyL:"Насколько просто было пользоваться?",easyHint:"1 — очень сложно, 5 — очень просто",
+ likeL:"Что понравилось?",hardL:"Что раздражало или было непонятно?",
+ send:"Отправить Оле",wa:"WhatsApp",copy:"Скопировать ответы",copied:"Ответы скопированы — вставь их в сообщение Оле.",copyFail:"Не получилось скопировать — выдели текст ответов вручную.",
+ privacy:"Ответы хранятся только в этом браузере, сайт их никуда не отправляет. Оле их отправляешь ты сама. Не пиши сюда ничего личного о своём здоровье — в тесте можно отмечать что угодно.",
+ head:"Тест fcknggn",anon:"без имени",sec:"с",notDone:"не делала",easyR:"Простота",likeR:"Понравилось",hardR:"Непонятно"},
+en:{title:"fcknggn — test",lang:"RU",kicker:"app test",h1:"Help me test fcknggn",
+ intro:"Hi! This is a cycle and mood diary I am making for my studies. The test takes 5–7 minutes. Open this page on your phone and do the five tasks in order.",
+ rule:"Don’t look for hints and don’t ask me. If something is unclear, it is the app’s fault, not yours — and that is exactly what I am looking for. Tap “Start” before each task and “Done” after it.",
+ nameL:"Your name (optional)",phoneL:"Your phone",
+ tasksH:"Five tasks",open:"Open",start:"Start",stop:"Done",again:"Again",
+ res:["done","partly","couldn’t"],comL:"Where did you get stuck, what was unclear?",
+ tasks:[
+  ["Open the app’s page and see how the app looks after a few months of use.","../welcome/#en"],
+  ["Log that your period started today, and your mood.","../"],
+  ["Say when the app expects the next period and how sure it is. Write the answer below.","../"],
+  ["Find a day in the calendar when it used to be hard, and write which feelings are logged there.","../"],
+  ["Add the app to your phone’s home screen using the steps at the bottom of the app’s page.","../welcome/#en"]],
+ endH:"Finally",easyL:"How easy was it to use?",easyHint:"1 — very hard, 5 — very easy",
+ likeL:"What did you like?",hardL:"What was annoying or unclear?",
+ send:"Send to Olga",wa:"WhatsApp",copy:"Copy answers",copied:"Answers copied — paste them into a message to Olga.",copyFail:"Couldn’t copy — select the answers by hand.",
+ privacy:"Your answers stay only in this browser; the site sends them nowhere. You send them to Olga yourself. Don’t write anything personal about your health here — you can log anything in the test.",
+ head:"fcknggn test",anon:"no name",sec:"s",notDone:"not done",easyR:"Ease",likeR:"Liked",hardR:"Unclear"}
+};
+const KEY="fcknggn-dev-usertest";
+let lang=location.hash==="#en"?"en":"ru";
+let st={name:"",phone:"",easy:0,like:"",hard:"",t:[{},{},{},{},{}]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&Array.isArray(v.t))st=v;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
+let ticker=null;
+const secs=r=>r.start&&!r.end?Math.round((Date.now()-r.start)/1000):(r.sec||0);
+
+function renderTasks(){
+  const s=T[lang],box=$("tasks");box.innerHTML="";
+  s.tasks.forEach(([text,href],i)=>{
+    const r=st.t[i];const card=el("div","task");
+    const h=el("h3");h.appendChild(el("span","num",String(i+1)));h.appendChild(document.createTextNode(text));card.appendChild(h);
+    const row=el("div","row");
+    const go=el("button","btn go",r.start&&!r.end?s.stop:(r.end?s.again:s.start));go.type="button";
+    go.addEventListener("click",()=>{
+      if(r.start&&!r.end){r.end=Date.now();r.sec=Math.round((r.end-r.start)/1000);}
+      else{r.start=Date.now();r.end=0;r.sec=0;window.open(href,"_blank","noopener");}
+      save();renderTasks();});
+    row.appendChild(go);
+    const a=el("a","btn soft",s.open);a.href=href;a.target="_blank";a.rel="noopener";row.appendChild(a);
+    const tm=el("span","time",r.start?secs(r)+" "+s.sec:"");tm.dataset.i=i;row.appendChild(tm);
+    card.appendChild(row);
+    const ch=el("div","chips");
+    s.res.forEach((lab,k)=>{const b=el("button","chip",lab);b.type="button";b.setAttribute("aria-pressed",r.res===k?"true":"false");
+      b.addEventListener("click",()=>{r.res=r.res===k?undefined:k;save();renderTasks();});ch.appendChild(b);});
+    card.appendChild(ch);
+    const lab=el("label");lab.appendChild(el("span",null,s.comL));const ta=el("textarea");ta.value=r.com||"";
+    ta.addEventListener("input",()=>{r.com=ta.value;save();});lab.appendChild(ta);card.appendChild(lab);
+    box.appendChild(card);
+  });
+  clearInterval(ticker);
+  if(st.t.some(r=>r.start&&!r.end))ticker=setInterval(()=>document.querySelectorAll(".time").forEach(n=>{const r=st.t[+n.dataset.i];if(r.start)n.textContent=secs(r)+" "+T[lang].sec;}),1000);
+}
+function renderEasy(){
+  const box=$("easy");box.innerHTML="";
+  for(let v=1;v<=5;v++){const b=el("button","chip",String(v));b.type="button";b.setAttribute("aria-pressed",st.easy===v?"true":"false");
+    b.addEventListener("click",()=>{st.easy=st.easy===v?0:v;save();renderEasy();updateWa();});box.appendChild(b);}
+}
+function summary(){
+  const s=T[lang];const out=[s.head+" — "+(st.name.trim()||s.anon)+(st.phone?", "+st.phone:"")];
+  st.t.forEach((r,i)=>{const parts=[];
+    parts.push(r.res!=null?s.res[r.res]:(r.start?"—":s.notDone));
+    if(r.start)parts.push(secs(r)+" "+s.sec);
+    if(r.com&&r.com.trim())parts.push(r.com.trim());
+    out.push((i+1)+". "+parts.join(" · "));});
+  if(st.easy)out.push(s.easyR+": "+st.easy+"/5");
+  if(st.like.trim())out.push(s.likeR+": "+st.like.trim());
+  if(st.hard.trim())out.push(s.hardR+": "+st.hard.trim());
+  return out.join("\n");
+}
+function updateWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent(summary());}
+function render(){
+  const s=T[lang];document.documentElement.lang=lang;document.title=s.title;
+  document.querySelectorAll("[data-t]").forEach(n=>{n.textContent=s[n.dataset.t];});
+  $("langBtn").textContent=s.lang;$("phone").options[0].textContent="—";
+  $("name").value=st.name;$("phone").value=st.phone;$("like").value=st.like;$("hard").value=st.hard;
+  renderTasks();renderEasy();updateWa();
+}
+$("name").addEventListener("input",e=>{st.name=e.target.value;save();updateWa();});
+$("phone").addEventListener("change",e=>{st.phone=e.target.value;save();updateWa();});
+$("like").addEventListener("input",e=>{st.like=e.target.value;save();updateWa();});
+$("hard").addEventListener("input",e=>{st.hard=e.target.value;save();updateWa();});
+document.addEventListener("input",()=>updateWa());
+$("wa").addEventListener("click",()=>updateWa());
+$("langBtn").addEventListener("click",()=>{lang=lang==="ru"?"en":"ru";try{history.replaceState(null,"",lang==="en"?"#en":"#ru");}catch(e){}render();});
+async function copyText(){
+  const s=T[lang];
+  try{await navigator.clipboard.writeText(summary());$("status").textContent=s.copied;}
+  catch(e){$("status").textContent=s.copyFail;}
+}
+$("copy").addEventListener("click",copyText);
+$("send").addEventListener("click",async()=>{
+  const text=summary();
+  if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  copyText();
+});
+/* when she comes back from the app tab, refresh the running timers */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderTasks();});
+render();
+</script>
+</body>
+</html>
